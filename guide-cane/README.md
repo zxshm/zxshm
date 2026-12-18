@@ -2,6 +2,7 @@
 
 明途随行在设备端识别道路障碍、盲道和行人信号灯，通过语音和振动辅助出行。展厅内可播放实景视频、对比识别画面、拆解三维样机并查看配套应用。
 
+- **[技术文档](technical-overview.md)** · 系统架构、盲道跨帧对齐、灯色确认、NPU 调度及设备联调
 - [项目介绍与交互展厅](https://zxshm.github.io/zxshm/guide-cane/)
 - [竞赛获奖与国家级大创立项](https://zxshm.github.io/zxshm/guide-cane/#achievements)
 - [实景演示视频](https://zxshm.github.io/zxshm/guide-cane/#evidence)
