@@ -1,0 +1,14 @@
+/* 实物照片查看器：保持原始清晰度，控件集中在图像下方。 */
+#media-dialog.media-viewer{box-sizing:border-box;width:min(1800px,calc(100vw - 48px));max-width:calc(100vw - 48px);max-height:calc(100vh - 40px);padding:52px 20px 14px;overflow:hidden}
+.media-viewport{position:relative;width:100%;height:min(1040px,calc(100vh - 170px));min-height:150px;overflow:hidden;background:#081018;border:1px solid #81969d24;border-radius:5px;touch-action:none;cursor:default;outline:none}
+.media-viewport:focus-visible{outline:2px solid #aacfc3;outline-offset:3px}
+.media-viewport[data-zoomed=true]{cursor:grab}.media-viewport.is-dragging{cursor:grabbing}
+#media-dialog.media-viewer #dialog-image{position:absolute;left:0;top:0;display:block;max-width:none;max-height:none;margin:0;object-fit:fill;transform-origin:0 0;pointer-events:none;user-select:none;transition:none;will-change:transform}
+.media-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;height:32px}
+.media-controls button{display:grid;place-items:center;width:34px;height:32px;padding:0;border:1px solid #91aba22b;border-radius:5px;background:#a8c4b808;color:#bed4cd;font-size:21px;line-height:1}
+.media-controls button:hover{background:#a8c4b81c;border-color:#91aba26b}.media-controls button:disabled{opacity:.32;cursor:default}
+.media-controls button:focus-visible{outline:2px solid #aacfc3;outline-offset:2px}
+.media-controls output{min-width:50px;text-align:center;color:#91aaa9;font-size:11px;font-variant-numeric:tabular-nums}
+#media-dialog.media-viewer #dialog-caption{padding:7px 40px 0;margin:0;font-size:12px;line-height:1.5;color:#91a6ae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-height:500px){#media-dialog.media-viewer{padding-top:42px}.media-viewport{height:calc(100vh - 145px);min-height:80px}.media-controls{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){#media-dialog.media-viewer{animation:none}}

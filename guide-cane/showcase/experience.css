@@ -1,0 +1,52 @@
+/* 路面图优先：选择器横排，完整图像和行动提示并排。 */
+.scene-grid{grid-template-columns:minmax(0,1fr) 338px;grid-template-rows:86px minmax(0,1fr);gap:20px 28px}
+.scene-choices{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scene-choice,html[data-layout="16:9"] .scene-choice{padding:14px 36px 12px 132px;border:1px solid #34759066;border-radius:7px;background:#062A4955;min-width:0}
+.scene-choice.active,html[data-layout="16:9"] .scene-choice.active{border-color:#D8A51F99;background:#D8A51F0D}
+.scene-choice b{font-size:21px;line-height:1.4}.scene-choice p{font-size:12px;margin-top:3px}.scene-choice i{top:29px;right:18px}
+.scene-thumbnail{position:absolute;left:10px;top:9px;width:105px;height:66px;object-fit:cover;border-radius:4px;opacity:.8}.scene-choice.active .scene-thumbnail{opacity:1}
+.scene-picture{min-width:0;height:100%}.comparison{flex:none;margin:auto 0;max-width:100%;max-height:100%}
+.scene-explanation,html[data-layout="16:9"] .scene-explanation{padding:12px 0 0}
+.scene-explanation h3,html[data-layout="16:9"] .scene-explanation h3{font-size:26px;margin:18px 0 28px;line-height:1.4}
+.scene-explanation .reason-step,html[data-layout="16:9"] .scene-explanation .reason-step{margin-bottom:21px}
+.scene-explanation .voice-example,html[data-layout="16:9"] .scene-explanation .voice-example{margin-top:30px;padding:18px 15px;gap:12px}
+.scene-explanation .voice-example b{font-size:18px}.scene-explanation .voice-example small{font-size:10px}.voice-action{margin-left:auto}
+.picture-bottom{height:48px;flex:none}.comparison-presets{display:flex;gap:3px;align-items:center}.comparison-presets button{font-size:12px;padding:6px 12px;color:#BDD3DF;border-radius:4px}
+.comparison-presets button[aria-pressed=true]{color:#F5C64D;background:#D8A51F18}.comparison-presets button:hover{background:#123F56}
+#comparison-dialog{width:min(94vw,1900px);height:92vh;max-width:96vw;max-height:94vh;padding:22px;background:#041C2E;color:#EDF4F7;overflow:hidden}
+#comparison-dialog[open]{display:flex;flex-direction:column;gap:14px}.expanded-heading{height:35px;flex:none;display:flex;align-items:center;gap:30px;padding-right:44px}
+.expanded-heading>span{font-size:17px}.expanded-heading>b{font-size:12px;color:#BFD3DD;font-weight:400}
+#comparison-dialog .scene-picture{flex:1;min-height:0}#comparison-dialog .text-button{color:#F5C64D}
+/* 直接进入体验，模块缩略图有独立标签，不用文字遮住实物。 */
+.explore-actions{display:flex;align-items:center;gap:22px}.explore-actions .text-button{font-size:13px}
+.atlas-entry{display:flex;gap:12px;align-items:center;border:1px solid #D8A51F99;color:#F5C64D;padding:11px 17px;border-radius:6px;font-size:14px;background:#D8A51F0A}
+.atlas-entry span{font:11px Arial;border-left:1px solid #D8A51F66;padding-left:12px}.atlas-entry:hover{background:#D8A51F1C}
+#assembly-video-dialog{width:min(980px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:22px;background:#0d1e2c;color:#edf6fa}
+#assembly-video-dialog h2{font-size:21px;margin:0 40px 16px 0}
+#assembly-video-dialog video{display:block;width:100%;max-height:calc(100dvh - 148px);aspect-ratio:16/9;background:#07121d}
+#assembly-video-dialog a{color:#b8e7df;display:inline-block;margin-top:14px}
+.product-dock{gap:12px}.product-dock button,html[data-layout="16:9"] .product-dock button{height:109px;width:145px;padding:0;display:flex;flex-direction:column}
+.product-dock img{height:80px;width:100%;object-fit:contain;mask-image:none;opacity:1;padding:3px;background:#061C30}
+.product-dock span{position:static;display:block;line-height:28px;width:100%;font-size:12px;text-shadow:none;background:#0B2D45;letter-spacing:.5px}
+.product-dock button:hover img,.product-dock button.active img{transform:none}.product-dock button.active span{color:#F5C64D}
+.model-surface{bottom:165px}.product-peek{bottom:170px}html[data-layout="16:9"] .product-peek{bottom:163px}
+/* 连接方式随选择变化；无线与有线以不同线型区分。 */
+.connection-visual{grid-template-columns:1fr 78px 1fr 78px 1fr;gap:8px}
+.connection-visual>i{display:flex;flex-direction:column;align-items:center;gap:7px}
+.connection-visual>i>span{font:26px Arial;color:#285C73;border-bottom:2px solid #285C7366;line-height:28px;min-width:62px}
+.connection-visual>i.is-wireless>span{border-bottom-style:dashed}.connection-visual>i>small{font:10px "Microsoft YaHei",sans-serif;color:#486577;white-space:nowrap}
+/* 六键配合可视反馈，功能演示标识常驻，状态变化才有动态。 */
+.handle-visual{height:184px;background:#041C2E;position:relative}.handle-visual>img:first-child{width:100%;height:100%;object-fit:contain;transition:width .2s}
+.handle-visual>span{left:10px;right:auto;bottom:9px;background:#041C2ECC;padding:4px 7px;border-radius:3px;font-size:10px}
+.handle-visual-badge{position:absolute;left:10px;top:10px;color:#D7E5EC;font-size:10px;background:#041C2ECC;border:1px solid #87A7B64D;padding:4px 7px;border-radius:4px}
+.handle-output-phone{display:none;position:absolute;right:25px;top:12px;height:145px!important;width:68px!important;object-fit:contain!important}
+.handle-visual[data-action=output]>img:first-child{width:65%}.handle-visual[data-action=output] .handle-output-phone{display:block;opacity:.35}
+.handle-visual[data-action=output].to-phone .handle-output-phone{opacity:1;filter:drop-shadow(0 0 7px #D8A51F66)}
+.handle-activity{position:absolute;display:none;right:25px;bottom:18px;gap:4px;align-items:center;height:24px}.handle-activity i{height:7px;width:3px;background:#F5C64D;border-radius:2px}
+.is-listening .handle-activity{display:flex}.is-listening .handle-activity i{animation:handleListen .9s ease-in-out infinite alternate}.is-listening .handle-activity i:nth-child(2n){animation-delay:-.4s}.is-listening .handle-activity i:nth-child(3){animation-delay:-.7s}
+.is-recording .handle-visual-badge:before{content:"";display:inline-block;width:6px;height:6px;background:#E76F62;border-radius:50%;margin-right:6px}
+@keyframes handleListen{to{height:23px}}
+.control-response>p{min-height:58px;margin-top:10px;font-size:14px}.response-status{margin-top:16px}.control-state-chips{margin-top:8px}
+.video-column{align-items:center;justify-content:center}.video-frame{flex:none;width:var(--video-width,100%);max-width:100%}
+.video-caption,.demo-chapters{width:var(--video-width,100%);max-width:100%}.demo-chapters #video-fullscreen{margin-left:auto}
+@media(prefers-reduced-motion:reduce){.handle-activity i{animation:none!important;height:16px}}

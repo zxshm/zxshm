@@ -1,0 +1,60 @@
+/* 沿用正式 PPT 的海军蓝、冷白与金色，以深浅页面形成统一节奏。 */
+:root{--cyan:#D8A51F;--gold:#F5C64D;--text:#EDF4F7;--muted:#BFD3DD;--line:#34759055}
+html,body{background:#041C2E}
+#stage{background:#041C2E;color:#EDF4F7}
+#stage[data-theme=light]{background:#EDF4F7;color:#123247;--line:#12324724}
+.header{margin:0;padding:0 58px;background:#062A49;border-bottom:2px solid #D8A51F;color:#fff;gap:26px}
+.nav button{color:#BFD3DD}.nav button:hover,.nav button.active{color:#fff}.nav button.active:after{background:#F5C64D;height:3px}
+.header .tool{color:#c7dce5;border-color:#34759066}.header .tool:hover{color:#fff;background:#123F56}.header .tool[aria-pressed=true]{color:#F5C64D;border-color:#D8A51F}
+.primary{background:#D8A51F;color:#041C2E;border-radius:5px}.primary:hover{background:#F5C64D;color:#041C2E}
+.text-button{color:#F5C64D}.eyebrow{color:#F5C64D}.section-heading>.text-button{color:#E8BB48}.section-heading>p{color:#BFD3DD}
+#stage[data-theme=light] .eyebrow{color:#607888}#stage[data-theme=light] .section-heading>.text-button,#stage[data-theme=light] .text-button{color:#0B526A}
+#stage[data-theme=light] .section-heading>p{color:#607888}
+.footer{color:#89A8BA;border-top-color:#34759055}.footer-center{color:#BFD3DD}.footer-actions #poster-open{color:#F5C64D}.format-label{color:#89A8BA}
+#stage[data-theme=light] .footer{color:#607888;border-top-color:#12324724}#stage[data-theme=light] .footer-center{color:#123247}#stage[data-theme=light] .footer-actions #poster-open{color:#0B526A}#stage[data-theme=light] .format-label{color:#607888}
+/* 展开整杖以完整横向照片展示，保留两端和全部杆段。 */
+.hero-copy{top:42px;left:0;width:100%}.hero-copy .eyebrow{font-size:13px;letter-spacing:2px}
+.hero-copy h1{font-size:64px;line-height:1.22;letter-spacing:-1px;margin-top:16px;color:#0B2E46}.hero-copy h1 br{display:none}.hero-copy h1 em{color:#0B2E46}
+.hero-description{font-size:18px;letter-spacing:1px;color:#607888;margin-top:15px}.hero-actions{position:absolute;right:0;top:78px;margin:0;gap:26px}
+.hero-actions .primary{font-size:16px;padding:17px 22px;gap:30px}.hero-actions .text-button{font-size:14px}
+.hero-visual{left:0;right:0;top:235px;width:100%;height:calc(100% - 365px)}
+.hero-product{inset:0;border-radius:8px;overflow:hidden;border:1px solid #0B2E4633;background:#041C2E}
+.hero-product img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:none;mask-image:none}
+.photo-caption{left:24px;right:auto;bottom:19px;font-size:12px;color:#D0DFE7;letter-spacing:1px}
+.overview-bottom{bottom:26px;padding-top:20px}.overview-bottom b{color:#123247}.overview-bottom span{color:#607888}.overview-bottom i{color:#9A7615}.overview-bottom button:hover b{color:#0B526A}
+/* 浅底产品卡用深色照片承托实物，信息区保持清楚的蓝灰层级。 */
+.form-card{background:#fff;border-color:#12324724;border-radius:8px;box-shadow:0 4px 14px #062A4905}.form-title{border-bottom:1px solid #12324716}.form-title h3{color:#123247}.form-title p{color:#607888}.form-photo,button.form-photo{background:#041C2E}
+.form-tabs button{color:#607888}.form-tabs button.active{color:#123247;border-bottom:2px solid #D8A51F}.form-detail{color:#486577}
+.shared-strip>span{color:#0B526A}.shared-strip>div{color:#607888}.image-note{background:#041C2ED9;color:#D4E3EA}
+/* 深色道路页和装配页共用金色操作强调。 */
+.scene-choice{border-left-color:#347590;background:transparent}.scene-choice.active{background:linear-gradient(90deg,#D8A51F15,transparent);border-left-color:#F5C64D}.scene-choice i{color:#F5C64D}.scene-choice p{color:#9EBECC}
+.scene-picture{background:#062A49;border-color:#34759077}.picture-header{border-bottom-color:#34759055}.picture-header>span:last-child{color:#9AB6C5}.picture-bottom{color:#A4BFCE}
+.scene-explanation .eyebrow{color:#BFD3DD}.reason-step>span{background:#123F56;color:#F5C64D}.voice-example,button.voice-example{background:#123F5655;border-color:#34759088}.voice-example small{color:#BFD3DD}.voice-example b{color:#EDF4F7}.voice-action{color:#F5C64D}
+button.voice-example .wave i{background:#F5C64D}button.voice-example:hover{background:#123F56;border-color:#D8A51FAA}button.voice-example[aria-pressed=true]{background:#123F56;border-color:#F5C64D}
+.compare-line>span{border-color:#FFF0BA;color:#041C2E}.compare-line:hover>span,.compare-line.dragging>span{background:#F5C64D}.result-side{color:#F5C64D}
+.product-explorer{background:radial-gradient(ellipse at 50% 34%,#123F5699,transparent 70%),#062A49;border-color:#34759088}
+.model-kicker{color:#9EBECC}.product-controls .segmented{background:#041C2EBB;border-color:#34759066}.product-controls .segmented button{color:#BCD4DF}.segmented button[aria-pressed=true]{background:#D8A51F20;color:#F5C64D}
+.product-controls>.tool{color:#BFD3DD}.product-dock button{background:#062A49;border-color:#34759088}.product-dock button:hover,.product-dock button.active{border-color:#D8A51F}.product-dock span{color:#fff}
+.product-peek{background:#062A49F5;border-color:#347590;color:#EDF4F7}.peek-copy>p{color:#BFD3DD}.part-tags span{background:#123F56;color:#BDD6E1}.peek-gallery button{color:#BFD3DD;border-color:#34759077;background:#041C2E}.peek-gallery button.active{color:#F5C64D;border-color:#D8A51FAA}.peek-copy>#connection-open{color:#F5C64D}
+.part-focus{color:#F5C64D;border-color:#D8A51F66}.part-focus:hover{background:#D8A51F18}.focus-back{color:#EDF4F7;background:#041C2ECC;border-color:#347590}.detail-views{border-color:#347590}.detail-views button{color:#BFD3DD}.detail-views button[aria-pressed=true]{color:#F5C64D;background:#D8A51F18}
+.model-bottom,.model-bottom label{color:#9AB6C5}.model-bottom input{accent-color:#D8A51F}.model-tooltip{background:#062A49F5;border-color:#347590;color:#EDF4F7}
+/* 实物视频与手机界面保持深色画面，周边回到 PPT 的浅色信息区。 */
+.video-frame{border-color:#12324733;background:#041C2E}.video-caption{color:#123247}.video-caption span{color:#607888}
+.demo-chapters button{color:#486577;border-color:#12324733;background:#fff}.demo-chapters button[data-time] small{color:#607888}.demo-chapters button[aria-current=true]{background:#062A49;color:#fff;border-color:#062A49}.demo-chapters button[aria-current=true] small{color:#BFD3DD}.demo-chapters button[data-time]:after{background:#D8A51F}.demo-chapters #video-fullscreen{color:#0B526A}
+.app-photo{border-color:#12324726;background:#fff}.app-photo span{background:#062A49E6;color:#EDF4F7}.evidence-copy>.app-caption{color:#607888!important}.closing-line>span,.closing-line>span:first-child{color:#0B526A}.closing-line b{color:#607888}
+/* 弹窗统一为浅色内容页；图片、按键和模型保留各自的深色衬底。 */
+dialog{background:#EDF4F7;border-color:#34759066;color:#123247;box-shadow:0 20px 90px #0007}dialog::backdrop{background:#041C2EDD}.dialog-close{background:#062A49;color:#fff}
+dialog .eyebrow{color:#607888}dialog .text-button{color:#0B526A}#help-dialog p{color:#486577}.format-links a{color:#0B526A}
+.connection-options>span{color:#607888}.connection-choice button,.camera-choice button{color:#486577;border-color:#12324740}.connection-choice button.active,.camera-choice button.active{background:#062A49;color:#fff;border-color:#062A49}
+.connection-visual>div{background:#062A49;border-color:#34759066}.connection-visual b{color:#EDF4F7}.connection-visual i{color:#0B526A}.connection-bottom{border-top-color:#12324726}.connection-bottom span{color:#123247}.connection-bottom b{color:#607888}.connection-bottom>p{color:#486577}.connection-caption{color:#607888}
+.module-access{background:#fff}.module-access:hover{background:#fff;border-color:#D8A51F}.module-access>i{color:#0B526A}
+.handle-intro{color:#607888}.control-pad{background:radial-gradient(ellipse at center,#123F56,#062A49 68%)}.control-pad button{color:#fff}.control-pad button:active,.control-pad button.pressed{color:#F5C64D;background:#0B526A}.control-pad .pad-pair small{color:#BFD3DD}
+.handle-photo{background:#062A49;border-color:#34759055}.handle-photo>span{color:#BFD3DD}.response-status{color:#123247}.control-response>p{color:#486577}.control-state-chips span{color:#607888;border-color:#12324733}.control-state-chips span.enabled{background:#D8A51F1A;color:#6E5310;border-color:#B38A22}.handle-disclaimer{color:#607888;border-top-color:#12324726}
+.runtime-stats strong{color:#0B2E46}.runtime-stats strong small{color:#9A7615}.runtime-stats span{color:#607888}.runtime-input{border-top-color:#12324726}.runtime-input span{color:#607888}.runtime-input b{color:#123247}
+#poster-dialog{background:#EDF4F7}.poster-details>p:not(.eyebrow){color:#607888}.poster-details .poster-print-note{color:#607888!important}
+.media-controls button{background:#fff;color:#123247;border-color:#12324733}.media-controls button:hover{background:#fff;border-color:#D8A51F}.media-controls output,#media-dialog.media-viewer #dialog-caption{color:#607888}.media-viewport{background:#041C2E;border-color:#12324733}
+.status-message{background:#062A49;color:#EDF4F7}.dot{background:#1BA4AB;box-shadow:none}
+#runtime-dialog>p{color:#607888}.detail-views button:hover{background:#D8A51F18;color:#F5C64D}
+button:focus-visible,a:focus-visible,input:focus-visible,.part-focus:focus-visible,.form-photo:focus-visible,.product-dock button:focus-visible,.media-viewport:focus-visible,.media-controls button:focus-visible{outline-color:#D8A51F}
+html[data-layout="16:9"] .hero-copy{top:30px}html[data-layout="16:9"] .hero-copy h1{font-size:60px;margin-top:14px}html[data-layout="16:9"] .hero-description{font-size:17px;margin-top:13px}html[data-layout="16:9"] .hero-actions{margin:0;top:73px}html[data-layout="16:9"] .hero-visual{top:210px;height:calc(100% - 340px)}
+@media(prefers-reduced-motion:reduce){.panel,.hero-product,.product-peek{animation:none!important}}

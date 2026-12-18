@@ -1,0 +1,37 @@
+/* 统一海报与 PPT 的素材层级，保留深蓝场景页和浅色实物阅读区。 */
+.hero-copy h1,html[data-layout="16:9"] .hero-copy h1{font-size:58px}
+.hero-product img{object-fit:cover}
+.forms-grid,html[data-layout="16:9"] .forms-grid{height:calc(100% - 260px)}
+.forms .form-photo img,.forms .crossbody .form-photo img{object-fit:contain;mask-image:none;opacity:1}
+.shared-strip{height:44px;padding:12px 0;margin:0}
+.capability-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;height:94px;padding:5px 0}
+.capability-strip button{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid #12324722;border-radius:7px;background:#fff;padding:8px;text-align:left;color:#123247}
+.capability-strip button:hover{border-color:#D8A51F;background:#F9FBFC}
+.capability-strip img{height:58px;width:70px;object-fit:contain;background:#182A3D;border-radius:4px}
+.capability-strip b{display:block;font-size:14px;line-height:1.5}
+.capability-strip small{display:block;font-size:10px;line-height:1.5;color:#607888}
+.camera-choice button:disabled{opacity:.42;cursor:default}
+.runtime-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.runtime-stats>div{padding:13px;border:1px solid #12324722;border-radius:7px;background:#fff}
+.runtime-stats strong{font-size:32px;white-space:nowrap}
+.runtime-stats span{margin:0 0 12px;font-size:13px}
+.runtime-conditions{font-size:12px;line-height:1.9;margin-top:14px;color:#607888}
+#assembly-video-dialog{width:min(1460px,calc(100vw - 40px))}
+#assembly-video-dialog video{aspect-ratio:2560/550;object-fit:contain;max-height:60vh}
+.assembly-long-version{margin-left:24px}
+/* 18 项部件使用六列三行；筛选和键盘选择都只在当前类别中移动。 */
+#module-atlas-dialog .atlas-filters{display:flex;flex:none;gap:10px;align-items:center;flex-wrap:wrap}
+#module-atlas-dialog .atlas-filters button{padding:9px 15px;border:1px solid #12324733;border-radius:5px;color:#486577;background:#fff;font-size:13px}
+#module-atlas-dialog .atlas-filters button[aria-pressed=true]{background:#062A49;color:#fff;border-color:#062A49}
+#module-atlas-dialog .atlas-filters span{padding-left:8px;color:#F5C64D}
+#module-atlas-dialog .atlas-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(var(--atlas-rows,3),minmax(0,1fr));overflow:auto;align-content:stretch}
+#module-atlas-dialog .atlas-card-title{white-space:normal;font-size:13px;line-height:1.3;padding:8px 7px 3px}
+#module-atlas-dialog .atlas-card-kind{padding:0 7px 7px;font-size:10px}
+#module-atlas-dialog .atlas-photo{padding:12px}
+@media(min-width:1900px) and (min-height:1000px){
+  #module-atlas-dialog .atlas-filters button{font-size:17px;padding:12px 22px}
+  #module-atlas-dialog .atlas-card-title{font-size:18px;padding:10px 10px 4px}
+  #module-atlas-dialog .atlas-card-kind{font-size:12px;padding:0 10px 9px}
+}
+@media(max-width:1199px){#module-atlas-dialog .atlas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){#module-atlas-dialog .atlas-grid{grid-template-rows:none;grid-auto-rows:125px}.capability-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}

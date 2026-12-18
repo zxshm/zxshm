@@ -1,0 +1,63 @@
+/* 浅色阅读面与完整器件图窗；图鉴独立适配窗口，不继承展厅缩放。 */
+#module-atlas-dialog{box-sizing:border-box;width:min(1440px,calc(100vw - 48px));height:min(800px,calc(100vh - 40px));max-width:calc(100vw - 48px);max-height:calc(100vh - 40px);padding:24px;overflow:hidden;zoom:1;transform:none;background:#EDF4F7;color:#123247;border:1px solid #8FAAB966;border-radius:14px;box-shadow:0 24px 90px #041C2E66}
+#module-atlas-dialog[open]{display:flex;flex-direction:column;gap:20px}
+#module-atlas-dialog::backdrop{background:#041C2EDD;backdrop-filter:blur(5px)}
+#module-atlas-dialog *,#module-atlas-dialog *:before,#module-atlas-dialog *:after{box-sizing:border-box}
+#module-atlas-dialog [hidden]{display:none!important}
+#module-atlas-dialog button{font:inherit;cursor:pointer}
+#module-atlas-dialog button:focus-visible{outline:3px solid #D8A51F;outline-offset:3px}
+#module-atlas-dialog .atlas-header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex:none}
+#module-atlas-dialog .atlas-eyebrow{margin:0 0 5px;font-size:12px;letter-spacing:2px;color:#607888}
+#module-atlas-dialog h2{margin:0;font-size:clamp(23px,2vw,29px);line-height:1.3;font-weight:600;letter-spacing:0}
+#module-atlas-dialog .atlas-close{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:1px solid #12324722;border-radius:50%;background:#062A49;color:white;font-size:25px;line-height:1}
+#module-atlas-dialog .atlas-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:24px}
+#module-atlas-dialog .atlas-grid{min-width:0;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:12px}
+#module-atlas-dialog .atlas-card{min-width:0;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border:1px solid #9BB2C066;border-radius:8px;background:#fff;color:#123247;transition:border-color .18s,box-shadow .18s,transform .18s}
+#module-atlas-dialog .atlas-card:hover{border-color:#7E9DAD;transform:translateY(-2px)}
+#module-atlas-dialog .atlas-card[aria-selected=true]{border-color:#D8A51F;box-shadow:0 0 0 2px #D8A51F40}
+#module-atlas-dialog .atlas-card-visual{flex:1;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;width:100%;background:#041C2E}
+#module-atlas-dialog .atlas-card img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;opacity:1;mask-image:none;padding:3px;user-select:none}
+#module-atlas-dialog .atlas-card-title{display:block;flex:none;padding:10px 10px 2px;font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap}
+#module-atlas-dialog .atlas-card-kind{display:block;flex:none;padding:0 10px 9px;font-size:10px;line-height:1.3;color:#607888}
+#module-atlas-dialog .atlas-card[aria-selected=true] .atlas-card-title{color:#74560B}
+#module-atlas-dialog .atlas-card-model svg{width:64px;height:64px;fill:none;stroke:#ADC9D5;stroke-width:1.5;stroke-linejoin:round}
+#module-atlas-dialog .atlas-detail{min-width:0;min-height:0;display:flex;flex-direction:column;border-left:1px solid #A9BFCC66;padding-left:24px}
+#module-atlas-dialog .atlas-photo{position:relative;flex:1;min-height:130px;width:100%;padding:14px;overflow:hidden;background:#041C2E;border:0;border-radius:8px;color:#DCEBF2}
+#module-atlas-dialog .atlas-detail-image{display:block;width:100%;height:100%;min-height:0;max-width:none;max-height:none;object-fit:contain;user-select:none}
+#module-atlas-dialog .atlas-kind{position:absolute;top:12px;left:12px;padding:5px 8px;border-radius:4px;background:#062A49E6;color:#DCEBF2;font-size:10px;line-height:1.4}
+#module-atlas-dialog .atlas-photo-action{position:absolute;right:12px;bottom:12px;padding:6px 10px;border:1px solid #DCEBF240;border-radius:4px;background:#062A49E6;color:#fff;font-size:11px;line-height:1.4}
+#module-atlas-dialog .atlas-image-status{position:absolute;inset:0;display:grid;place-items:center;color:#ADC9D5;font-size:12px}
+#module-atlas-dialog .atlas-model-placeholder{flex:1;min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;border-radius:8px;background:#062A49;color:#DCEBF2;text-align:center;padding:20px}
+#module-atlas-dialog .atlas-model-placeholder svg{width:100px;height:100px;fill:none;stroke:#D8A51F;stroke-width:1;stroke-linejoin:round}
+#module-atlas-dialog .atlas-model-placeholder b{font-size:17px;font-weight:500}
+#module-atlas-dialog .atlas-model-placeholder span{font-size:12px;color:#ADC9D5}
+#module-atlas-dialog .atlas-copy{flex:none;padding-top:16px}
+#module-atlas-dialog .atlas-detail-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#module-atlas-dialog h3{margin:0;font-size:24px;line-height:1.3;font-weight:600;color:#123247}
+#module-atlas-dialog .atlas-position-count{font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#748E9E;white-space:nowrap}
+#module-atlas-dialog .atlas-summary{margin:8px 0 12px;font-size:15px;line-height:1.5;color:#345467}
+#module-atlas-dialog dl{display:grid;grid-template-columns:55px minmax(0,1fr);gap:7px 12px;margin:0;font-size:12px;line-height:1.65}
+#module-atlas-dialog dt{color:#748E9E;font-size:11px}
+#module-atlas-dialog dd{margin:0;color:#486577}
+#module-atlas-dialog .atlas-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+#module-atlas-dialog .atlas-actions button{min-height:38px;padding:9px 12px;line-height:1.3;font-size:12px;border:1px solid #1232472B;border-radius:5px;background:#fff;color:#123247}
+#module-atlas-dialog .atlas-actions .atlas-model-link{background:#062A49;border-color:#062A49;color:#fff}
+#module-atlas-dialog .atlas-actions button:hover{border-color:#D8A51F}
+#module-atlas-dialog .atlas-footer{flex:none;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #A9BFCC66;padding-top:12px;font-size:11px;line-height:1.4;color:#607888}
+@media(min-height:900px) and (min-width:1600px){#module-atlas-dialog{height:min(920px,calc(100vh - 64px));padding:30px}#module-atlas-dialog .atlas-card-title{font-size:16px;padding-top:12px}#module-atlas-dialog .atlas-card-kind{font-size:11px;padding-bottom:12px}#module-atlas-dialog h3{font-size:27px}#module-atlas-dialog dl{font-size:14px;grid-template-columns:62px minmax(0,1fr)}#module-atlas-dialog dt{font-size:12px}}
+@media(max-height:700px){#module-atlas-dialog{padding:18px;height:calc(100vh - 28px);max-height:calc(100vh - 28px)}#module-atlas-dialog[open]{gap:14px}#module-atlas-dialog .atlas-body{gap:18px}#module-atlas-dialog .atlas-detail{padding-left:18px}#module-atlas-dialog .atlas-card-title{padding-top:7px;font-size:13px}#module-atlas-dialog .atlas-card-kind{padding-bottom:6px}#module-atlas-dialog .atlas-copy{padding-top:12px}#module-atlas-dialog h3{font-size:21px}#module-atlas-dialog .atlas-summary{font-size:13px;margin:6px 0 9px}#module-atlas-dialog .atlas-actions{margin-top:12px}#module-atlas-dialog .atlas-footer{padding-top:9px}}
+@media(max-width:1000px){#module-atlas-dialog{width:calc(100vw - 28px);max-width:calc(100vw - 28px);padding:18px}#module-atlas-dialog .atlas-body{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px}#module-atlas-dialog .atlas-grid{gap:8px}#module-atlas-dialog .atlas-detail{padding-left:16px}#module-atlas-dialog .atlas-card-title{font-size:12px;padding-left:7px;padding-right:7px}#module-atlas-dialog .atlas-card-kind{padding-left:7px}#module-atlas-dialog .atlas-summary{font-size:13px}#module-atlas-dialog dl{grid-template-columns:50px minmax(0,1fr);gap:6px 7px}#module-atlas-dialog .atlas-actions{gap:7px}#module-atlas-dialog .atlas-actions button{font-size:11px;padding:8px}}
+@media(max-width:720px){#module-atlas-dialog{overflow:auto;height:auto;max-height:calc(100vh - 24px)}#module-atlas-dialog .atlas-body{display:flex;flex-direction:column;flex:none}#module-atlas-dialog .atlas-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:115px;grid-template-rows:none;gap:7px}#module-atlas-dialog .atlas-detail{border-left:0;border-top:1px solid #A9BFCC66;padding:16px 0 0;min-height:440px}#module-atlas-dialog .atlas-photo,#module-atlas-dialog .atlas-model-placeholder{flex:none;height:240px}#module-atlas-dialog .atlas-card-title{font-size:11px}#module-atlas-dialog .atlas-card-kind{font-size:9px}#module-atlas-dialog .atlas-footer{flex-direction:column;gap:5px}}
+@media(prefers-reduced-motion:reduce){#module-atlas-dialog,#module-atlas-dialog *{animation:none!important;transition:none!important}}
+/* 高分辨率笔记本扩大图鉴和文字，保持巡展时的观看距离。 */
+@media(min-width:1900px) and (min-height:1000px){
+  #module-atlas-dialog{width:min(2040px,calc(100vw - 120px));height:min(1260px,calc(100vh - 80px));padding:36px}
+  #module-atlas-dialog[open]{gap:26px}#module-atlas-dialog .atlas-body{gap:32px}#module-atlas-dialog .atlas-grid{gap:17px}
+  #module-atlas-dialog h2{font-size:36px}#module-atlas-dialog .atlas-eyebrow{font-size:15px}
+  #module-atlas-dialog .atlas-close{width:46px;height:46px;font-size:30px}
+  #module-atlas-dialog .atlas-card-title{font-size:21px;padding:13px 14px 5px}#module-atlas-dialog .atlas-card-kind{font-size:13px;padding:0 14px 12px}
+  #module-atlas-dialog h3{font-size:32px}#module-atlas-dialog .atlas-summary{font-size:19px}
+  #module-atlas-dialog dl{font-size:16px;grid-template-columns:72px minmax(0,1fr);gap:9px 14px}#module-atlas-dialog dt{font-size:14px}
+  #module-atlas-dialog .atlas-actions button{font-size:15px;padding:12px 16px}#module-atlas-dialog .atlas-footer{font-size:14px}
+  #module-atlas-dialog .atlas-kind,#module-atlas-dialog .atlas-photo-action{font-size:13px}
+}
