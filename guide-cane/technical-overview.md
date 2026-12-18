@@ -12,20 +12,26 @@
 
 ```mermaid
 flowchart TD
-    A["相机图像"] --> C["ESP32-P4 无线相机"]
-    B["IMU 姿态样本"] --> C
-    C -->|"视频帧与对应的姿态信息"| D["RK3588 解码与帧匹配"]
+    A["相机图像"] --> C["ESP32-P4<br/>无线相机"]
+    B["IMU 姿态"] --> C
+    C -->|"视频与姿态"| D["RK3588<br/>解码与同步"]
     D --> E["目标检测"]
     D --> F["地面分割"]
-    E --> G["信号灯局部复核"]
-    F --> H["盲道轮廓跨帧对齐"]
-    E --> I["场景判断与提示选择"]
+    D -->|"实时预览"| K["Flutter<br/>配套应用"]
+    E --> G["灯色复核"]
+    F --> H["跨帧对齐"]
+    K --> L["模式与校准"]
+    E --> I["提示决策"]
     G --> I
     H --> I
-    I --> J["语音播报与振动提醒"]
-    D -->|"画面与姿态预览"| K["Flutter 配套应用"]
-    K -->|"模式切换与校准"| L["设备控制"]
     L --> I
+    I --> J["语音与振动"]
+    classDef device fill:#143856,stroke:#143856,color:#ffffff
+    classDef vision fill:#eaf4ff,stroke:#4077a8,color:#123654
+    classDef interaction fill:#e6f5f0,stroke:#31836e,color:#164f40
+    class C,D device
+    class A,B,E,F,G,H vision
+    class I,J,K,L interaction
 ```
 
 ## 盲道引导中的跨帧对齐
