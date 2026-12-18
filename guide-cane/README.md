@@ -15,6 +15,12 @@
 
 视频展示道路录像和识别结果；互动展厅的手柄操作为功能体验，不连接实物设备。
 
+## 三维模型加载
+
+首次打开三维拆解时使用轻量网格。原始精细网格在后台加载，替换时保留当前镜头、选中的部件和拆解进度。精细网格下载失败时仍能操作轻量模型。
+
+更新原始网格后，在仓库根目录运行 `python guide-cane/showcase/build_lite.py` 重新生成轻量网格。脚本依赖 NumPy、SciPy 和 fast-simplification。
+
 ## 展厅与素材
 
 - Three.js：MIT License，版权与许可见 `showcase/assets/vendor/THREE-LICENSE.txt`。

@@ -43,7 +43,7 @@
       var button=document.createElement('button');button.type='button';button.className='atlas-card';button.id='atlas-tab-'+item.id;
       button.dataset.atlasItem=item.id;button.setAttribute('role','tab');button.setAttribute('aria-controls','module-atlas-detail');button.tabIndex=-1;
       var visual=document.createElement('span');visual.className='atlas-card-visual';
-      if(item.image){var image=document.createElement('img');image.src='assets/'+item.image;image.alt='';image.draggable=false;visual.append(image);}
+      if(item.image){var image=document.createElement('img');image.loading='lazy';image.src='assets/'+item.image;image.alt='';image.draggable=false;visual.append(image);}
       else{visual.classList.add('atlas-card-model');visual.innerHTML=modelIcon;}
       var title=document.createElement('span');title.className='atlas-card-title';title.textContent=item.title;
       var kind=document.createElement('span');kind.className='atlas-card-kind';kind.textContent=item.kind;

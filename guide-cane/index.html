@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="module-atlas.css">
   <link rel="stylesheet" href="presentation-sync.css">
   <link rel="stylesheet" href="public-mobile.css">
-  <link rel="stylesheet" href="intro.css?v=5">
+  <link rel="stylesheet" href="intro.css?v=6">
 </head>
 <body>
 <div id="stage">
@@ -59,7 +59,7 @@
         </div>
       </div>
       <figure class="prototype">
-        <img src="assets/cane.png" alt="横向展开的明途随行一体式样机，手柄和计算主机在左，折叠杖杆向右延伸" fetchpriority="high">
+        <img loading="lazy" src="assets/cane.png" alt="横向展开的明途随行一体式样机，手柄和计算主机在左，折叠杖杆向右延伸" fetchpriority="high">
         <figcaption>一体式样机 <span>点击标注查看部件实物</span></figcaption>
         <button class="pin grip" data-open-atlas="handle">手柄按键</button>
         <button class="pin chip" data-open-atlas="compute">RK3588 主机</button>
@@ -96,7 +96,7 @@
         </article>
       </div>
       <div class="shared-strip"><span>共用视觉与提示能力</span><div>有线摄像头 · 无线摄像头 · 无线眼镜，按场景选一路视频输入</div></div>
-      <div class="capability-strip" aria-label="操作、反馈与佩戴辅助"><button data-open-atlas="handle"><img src="assets/buttons-v2.jpg" alt=""><span><b>实体按键</b><small>常用功能直达</small></span></button><button data-open-atlas="microphone"><img src="assets/microphone-current.png" alt=""><span><b>语音交互</b><small>提问与设置</small></span></button><button data-quick-app><img src="assets/phone-control.jpg" alt=""><span><b>App 管理</b><small>设备与模式</small></span></button><button data-open-atlas="speaker"><img src="assets/speaker-current.png" alt=""><span><b>语音播报</b><small>手杖 / 手机 / 耳机</small></span></button><button data-open-atlas="vibration"><img src="assets/vibration-current.png" alt=""><span><b>振动提醒</b><small>分级触觉反馈</small></span></button><button data-open-atlas="attitude"><img src="assets/imu-v2.jpg" alt=""><span><b>佩戴校准</b><small>俯仰角度提醒</small></span></button></div>
+      <div class="capability-strip" aria-label="操作、反馈与佩戴辅助"><button data-open-atlas="handle"><img loading="lazy" src="assets/buttons-v2.jpg" alt=""><span><b>实体按键</b><small>常用功能直达</small></span></button><button data-open-atlas="microphone"><img loading="lazy" src="assets/microphone-current.png" alt=""><span><b>语音交互</b><small>提问与设置</small></span></button><button data-quick-app><img loading="lazy" src="assets/phone-control.jpg" alt=""><span><b>App 管理</b><small>设备与模式</small></span></button><button data-open-atlas="speaker"><img loading="lazy" src="assets/speaker-current.png" alt=""><span><b>语音播报</b><small>手杖 / 手机 / 耳机</small></span></button><button data-open-atlas="vibration"><img loading="lazy" src="assets/vibration-current.png" alt=""><span><b>振动提醒</b><small>分级触觉反馈</small></span></button><button data-open-atlas="attitude"><img loading="lazy" src="assets/imu-v2.jpg" alt=""><span><b>佩戴校准</b><small>俯仰角度提醒</small></span></button></div>
     </section>
 
     <section class="panel scenes" id="scenes" aria-labelledby="scenes-title" hidden>
@@ -131,18 +131,18 @@
     <section class="panel assembly product-exploration" id="assembly" aria-labelledby="assembly-title" hidden>
       <div class="section-heading"><div><p class="eyebrow">产品探索</p><h2 id="assembly-title">总装与部件</h2></div><div class="explore-actions"><button class="text-button" data-open-assembly-video>装配视频 ▶</button><button class="text-button" data-open-handle>体验手柄 ↗</button><button class="atlas-entry" data-open-atlas>部件图鉴 <span>18</span></button><button class="text-button" data-open-connection>模块组合 ↗</button></div></div>
       <div class="product-explorer" id="product-explorer">
-        <div id="model-surface" class="model-surface" aria-label="可旋转的总装 v2 三维模型"><canvas id="model-canvas" aria-label="明途随行三维装配模型"></canvas><p id="model-loading">正在载入产品模型…</p></div>
+        <div id="model-surface" class="model-surface" aria-label="可旋转的总装 v2 三维模型"><canvas id="model-canvas" aria-label="明途随行三维装配模型"></canvas><div id="model-loading" role="status"><span id="model-message">正在载入产品模型…</span><button id="model-retry" hidden>重新加载</button></div></div>
         <div class="model-kicker">点击部件看实物 · 拖动旋转 · 右键平移</div>
         <div class="product-controls"><div class="segmented"><button data-assembly-target="1" aria-pressed="false">拆解</button><button data-assembly-target="0" aria-pressed="true">组装</button></div><div class="segmented"><button data-view="core" aria-pressed="true">部件</button><button data-view="whole" aria-pressed="false">整机</button></div><div class="segmented"><button data-gesture="rotate" aria-pressed="true">旋转</button><button data-gesture="pan" aria-pressed="false">平移</button></div><button id="assembly-reset" class="tool" aria-label="恢复产品初始视角">↺</button></div>
         <div id="model-tooltip" class="model-tooltip" hidden></div>
         <article class="product-peek" id="product-peek" hidden><button id="peek-close" class="peek-close" aria-label="收起部件介绍">×</button><div class="peek-photo"><button id="part-enlarge" aria-label="放大部件图片"><img id="part-image" src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池组外观示意 ↗</span></button></div><div class="peek-gallery" id="part-gallery"></div><div class="peek-copy"><h3 id="part-title">电池与电源</h3><p id="part-description"></p><div id="part-tags" class="part-tags"></div><button id="handle-demo-open" class="primary" hidden>按一按，体验手柄 <span>↗</span></button><button id="connection-open" class="text-button">查看模块组合 ↗</button></div></article>
         <div class="product-dock" aria-label="选择产品部件">
-          <button data-part="rod"><img src="assets/rods-v2.jpg" alt="折叠杖杆实物"><span>折叠结构</span></button>
-          <button data-part="compute"><img src="assets/board-v2.jpg" alt="杖身计算板实物"><span>主机与散热</span></button>
-          <button data-part="handle"><img src="assets/handle-outside-v2.jpg" alt="手柄外壳外侧"><span>手柄</span></button>
-          <button data-part="camera"><img src="assets/camera-v2.jpg" alt="手柄摄像头实物"><span>摄像头</span></button>
-          <button data-part="power"><img src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池与电源</span></button>
-          <button data-part="reel"><img src="assets/reel-v2.jpg" alt="方形伸缩线盒实物"><span>伸缩线盒</span></button>
+          <button data-part="rod"><img loading="lazy" src="assets/rods-v2.jpg" alt="折叠杖杆实物"><span>折叠结构</span></button>
+          <button data-part="compute"><img loading="lazy" src="assets/board-v2.jpg" alt="杖身计算板实物"><span>主机与散热</span></button>
+          <button data-part="handle"><img loading="lazy" src="assets/handle-outside-v2.jpg" alt="手柄外壳外侧"><span>手柄</span></button>
+          <button data-part="camera"><img loading="lazy" src="assets/camera-v2.jpg" alt="手柄摄像头实物"><span>摄像头</span></button>
+          <button data-part="power"><img loading="lazy" src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池与电源</span></button>
+          <button data-part="reel"><img loading="lazy" src="assets/reel-v2.jpg" alt="方形伸缩线盒实物"><span>伸缩线盒</span></button>
         </div>
         <div class="model-bottom"><span id="assembly-phase">点击部件查看实物</span><label>拆解进度 <input id="assembly-progress" type="range" min="0" max="100" value="0" aria-label="模型拆解进度"></label></div>
       </div>
@@ -151,8 +151,8 @@
     <section class="panel evidence" id="evidence" aria-labelledby="evidence-title" hidden>
       <div class="section-heading"><div><p class="eyebrow">实物演示</p><h2 id="evidence-title">从盲道引导到路口辅助</h2></div><button class="text-button" id="runtime-open">性能实测 ↗</button></div>
       <div class="evidence-grid">
-        <div class="video-column"><div class="video-frame"><video id="demo-video" controls preload="metadata" playsinline poster="assets/demo-poster.jpg"><source src="../assets/demo.mp4" type="video/mp4">请使用支持 MP4 的现代浏览器。</video></div><div class="video-caption"><b>道路实景与识别结果</b><span id="video-duration">实物演示</span></div><div class="demo-chapters" aria-label="实物视频章节"><button data-time="0"><small>00:00</small>画面介绍</button><button data-time="10.4"><small>00:10</small>盲道引导</button><button data-time="46.9"><small>00:47</small>路口辅助</button><button id="video-fullscreen">放大播放 ↗</button></div></div>
-        <div class="evidence-copy"><p class="eyebrow">手机控制</p><button id="app-preview-button" class="app-photo" aria-label="放大 APP 操作界面"><img src="assets/phone-control.jpg" alt="明途随行手机控制界面"><span>点击查看 ↗</span></button><p class="app-caption">切换识别模式 · 校准镜头 · 查看实时画面</p></div>
+        <div class="video-column"><div class="video-frame"><video id="demo-video" controls preload="none" playsinline poster="assets/demo-poster.jpg"><source src="../assets/demo.mp4" type="video/mp4">请使用支持 MP4 的现代浏览器。</video></div><div class="video-caption"><b>道路实景与识别结果</b><span id="video-duration">1 分 27 秒</span></div><div class="demo-chapters" aria-label="实物视频章节"><button data-time="0"><small>00:00</small>画面介绍</button><button data-time="10.4"><small>00:10</small>盲道引导</button><button data-time="46.9"><small>00:47</small>路口辅助</button><button id="video-fullscreen">放大播放 ↗</button></div></div>
+        <div class="evidence-copy"><p class="eyebrow">手机控制</p><button id="app-preview-button" class="app-photo" aria-label="放大 APP 操作界面"><img loading="lazy" src="assets/phone-control.jpg" alt="明途随行手机控制界面"><span>点击查看 ↗</span></button><p class="app-caption">切换识别模式 · 校准镜头 · 查看实时画面</p></div>
       </div>
       <div class="closing-line"><span>明途随行 · 实景演示</span><a class="original-film" href="https://github.com/zxshm/zxshm/releases/download/guide-cane-demo-v1/guide-cane-final-1080p.mp4">下载原片 · 1080p ↓</a></div>
     </section>
@@ -209,15 +209,15 @@
 <div role="status" id="status-message" class="status-message"></div>
 <audio id="scene-audio" preload="none"></audio>
 <dialog id="assembly-video-dialog" aria-labelledby="assembly-video-title"><button class="dialog-close" aria-label="关闭装配视频">×</button><h2 id="assembly-video-title">整机装配演示</h2><video id="assembly-video" controls playsinline preload="none" poster="assets/assembled-v2.jpg" src="assets/总装v2_同步组装动画.mp4"></video><a href="assets/总装v2_同步组装动画.mp4" download>下载当前装配短片 ↗</a><a class="assembly-long-version" href="assets/总装v2_装配动画.mp4" target="_blank" rel="noopener">打开24秒详细版 ↗</a></dialog>
-<dialog id="handle-dialog"><button class="dialog-close" aria-label="关闭手柄体验">×</button><p class="eyebrow">TACTILE CONTROL / 手柄交互</p><h2>熟悉的按键，清晰的反馈。</h2><p class="handle-intro">点击功能键，体验从操作到提示的过程。</p><div class="handle-demo-grid"><div class="control-pad" aria-label="手柄按键功能体验"><button data-control="description" class="pad-top"><small>画面</small><b>介绍</b></button><button data-control="voice" class="pad-left"><small>语音</small><b>交互</b></button><button data-control="vision" class="pad-center"><span>◎</span><b>视觉识别</b></button><button data-control="output" class="pad-right"><small>音频</small><b>输出</b></button><button data-control="record" class="pad-bottom"><small>视频</small><b>记录</b></button><button data-control="pair" class="pad-pair">⌁<small>设备配对</small></button></div><div class="control-response"><div class="handle-photo"><img src="assets/buttons-v2.jpg" alt="实际六键按键组件"><span>按键组件实物</span></div><div class="response-status"><span class="dot"></span><b id="control-state">等待按键操作</b></div><p id="control-message" aria-live="polite">按下任一功能键，查看对应的交互反馈。</p><div class="control-state-chips"><span id="vision-state">视觉：待启动</span><span id="output-state">输出：盲杖端</span><span id="record-state">记录：未开启</span></div></div></div><p class="handle-disclaimer">手柄功能演示 · 点击按键查看反馈</p></dialog>
-<dialog id="connection-dialog"><button class="dialog-close" aria-label="关闭模块组合">×</button><p class="eyebrow">MODULAR / 模块组合</p><h2>选择部件，组合适合的随行方式。</h2><div class="connection-choice"><button data-config="integrated" class="active">盲杖一体</button><button data-config="crossbody">腰包分离</button></div><div class="connection-visual"><div><img id="connection-camera" src="assets/camera-v2.jpg" alt="手柄有线摄像头实物"><b id="connection-camera-label">手柄有线摄像头</b></div><i>→</i><div><img id="connection-compute" src="assets/board-v2.jpg" alt="计算配置"><b id="connection-compute-label">杖身计算主机</b></div><i>↔</i><div><img src="assets/buttons-v2.jpg" alt="手柄按键实物"><b id="connection-control-label">杖内有线串口</b></div></div><div class="connection-bottom"><button class="module-access" data-module-image="battery-v2.jpg" data-module-caption="电池组外观示意 · 根据旧照片整理"><img src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池与电源<br><b>独立供电 · 电量回传</b></span><i>↗</i></button><button class="module-access" data-module-image="imu-v2.jpg" data-module-caption="姿态模块 · 俯仰标定与偏离提醒 · 商家图整理"><img src="assets/imu-v2.jpg" alt="姿态传感器商家图整理"><span>姿态模块<br><b>俯仰标定 · 偏离提醒</b></span><i>↗</i></button><p id="connection-note">按形态选择图像输入、计算主机与手柄交互。</p></div><p class="connection-caption">部件与实物组合 · 按使用场景选择视频输入</p></dialog>
+<dialog id="handle-dialog"><button class="dialog-close" aria-label="关闭手柄体验">×</button><p class="eyebrow">TACTILE CONTROL / 手柄交互</p><h2>熟悉的按键，清晰的反馈。</h2><p class="handle-intro">点击功能键，体验从操作到提示的过程。</p><div class="handle-demo-grid"><div class="control-pad" aria-label="手柄按键功能体验"><button data-control="description" class="pad-top"><small>画面</small><b>介绍</b></button><button data-control="voice" class="pad-left"><small>语音</small><b>交互</b></button><button data-control="vision" class="pad-center"><span>◎</span><b>视觉识别</b></button><button data-control="output" class="pad-right"><small>音频</small><b>输出</b></button><button data-control="record" class="pad-bottom"><small>视频</small><b>记录</b></button><button data-control="pair" class="pad-pair">⌁<small>设备配对</small></button></div><div class="control-response"><div class="handle-photo"><img loading="lazy" src="assets/buttons-v2.jpg" alt="实际六键按键组件"><span>按键组件实物</span></div><div class="response-status"><span class="dot"></span><b id="control-state">等待按键操作</b></div><p id="control-message" aria-live="polite">按下任一功能键，查看对应的交互反馈。</p><div class="control-state-chips"><span id="vision-state">视觉：待启动</span><span id="output-state">输出：盲杖端</span><span id="record-state">记录：未开启</span></div></div></div><p class="handle-disclaimer">手柄功能演示 · 点击按键查看反馈</p></dialog>
+<dialog id="connection-dialog"><button class="dialog-close" aria-label="关闭模块组合">×</button><p class="eyebrow">MODULAR / 模块组合</p><h2>选择部件，组合适合的随行方式。</h2><div class="connection-choice"><button data-config="integrated" class="active">盲杖一体</button><button data-config="crossbody">腰包分离</button></div><div class="connection-visual"><div><img id="connection-camera" src="assets/camera-v2.jpg" alt="手柄有线摄像头实物"><b id="connection-camera-label">手柄有线摄像头</b></div><i>→</i><div><img id="connection-compute" src="assets/board-v2.jpg" alt="计算配置"><b id="connection-compute-label">杖身计算主机</b></div><i>↔</i><div><img loading="lazy" src="assets/buttons-v2.jpg" alt="手柄按键实物"><b id="connection-control-label">杖内有线串口</b></div></div><div class="connection-bottom"><button class="module-access" data-module-image="battery-v2.jpg" data-module-caption="电池组外观示意 · 根据旧照片整理"><img loading="lazy" src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池与电源<br><b>独立供电 · 电量回传</b></span><i>↗</i></button><button class="module-access" data-module-image="imu-v2.jpg" data-module-caption="姿态模块 · 俯仰标定与偏离提醒 · 商家图整理"><img loading="lazy" src="assets/imu-v2.jpg" alt="姿态传感器商家图整理"><span>姿态模块<br><b>俯仰标定 · 偏离提醒</b></span><i>↗</i></button><p id="connection-note">按形态选择图像输入、计算主机与手柄交互。</p></div><p class="connection-caption">部件与实物组合 · 按使用场景选择视频输入</p></dialog>
 <script src="app.js?v=5"></script>
 <script src="explore.js?v=3"></script>
 <script src="refine.js?v=3"></script>
 <script src="media-viewer.js"></script>
 <script src="booth.js?v=3"></script>
-<script src="experience.js?v=5"></script>
-<script src="module-atlas.js?v=5"></script>
-<script src="public-mobile.js?v=5"></script>
+<script src="experience.js?v=6"></script>
+<script src="module-atlas.js?v=6"></script>
+<script src="public-mobile.js?v=6"></script>
 </body>
 </html>

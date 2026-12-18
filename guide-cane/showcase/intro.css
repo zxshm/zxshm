@@ -201,3 +201,8 @@ html,body,#stage { background:var(--navy) }
   #play-demo span { display:none }
   #stage .nav button { font-size:clamp(10px,3.25vw,12px) }
 }
+
+/* 仅在模型尚未就绪时显示下载进度，失败后可原地重试。 */
+#stage #model-loading { top:50%; transform:translateY(-50%); color:#d3e7f6; font-size:16px; padding:0 20px }
+#model-retry { margin-left:12px; border:1px solid var(--ice); color:var(--ice); border-radius:6px; padding:8px 14px }
+#product-explorer[aria-busy] :is(.product-controls,.product-dock,.model-bottom) { opacity:.55; pointer-events:none }

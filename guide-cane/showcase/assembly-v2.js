@@ -183,7 +183,7 @@
     const materials=controlBoards.has(id)||id==='esp32-c3-supermini'?pcbMaterials(T,geo):new T.MeshStandardMaterial(options);
     return [id,new T.Mesh(geo,materials)];
   }
-  async function create(T){
+  async function create(T, data){
     const root=new T.Group(), nodes=new Map(), links=[];
     function material(color,metalness=0,roughness=.48){return new T.MeshStandardMaterial({color,metalness,roughness});}
     const metal=material(0xbac3cb,.66,.32),black=material(0x242b32,.26,.50),graphite=material(0x343e48,.48,.38);
@@ -210,7 +210,7 @@
       nodes.set(id,object);root.add(object);return object;
     }
     const [[,superMini],...sourceParts]=await Promise.all(
-      [window.ESP32_C3_SUPERMINI_MESH,...window.CANE_V2_MESH].map(entry=>unpack(T,entry))
+      [data.controller,...data.cane].map(entry=>unpack(T,entry))
     );
     for(const [id,object] of sourceParts){
       if(buttons.includes(id)){
@@ -265,7 +265,7 @@
     mainLid.geometry.applyMatrix4(new T.Matrix4().makeRotationAxis(lidNormal,Math.PI));
     mainLid.geometry.translate(lidCenter.x,lidCenter.y,lidCenter.z);
 
-    const legacy=window.createCaneElectronics(T);
+    const legacy=window.createCaneElectronics(T,data.board);
     const board=legacy.find(object=>object.userData.id==='main-board');
     const reel=legacy.find(object=>object.userData.id==='retractable-reel');
     const usb=legacy.find(object=>object.userData.id==='retractable-plug');

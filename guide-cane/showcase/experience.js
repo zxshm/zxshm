@@ -26,13 +26,13 @@
   document.querySelectorAll('[data-compare]').forEach(function(button){button.onclick=function(){updateComparison(Number(button.dataset.compare));};});
   // 横向缩略图先说明场景，再将空间留给完整道路画面。
   document.querySelectorAll('[data-scene]').forEach(function(button){
-    var photo=document.createElement('img');photo.src=scenes[button.dataset.scene].result;photo.alt='';photo.className='scene-thumbnail';button.prepend(photo);
+    var photo=document.createElement('img');photo.loading='lazy';photo.src=scenes[button.dataset.scene].result;photo.alt='';photo.className='scene-thumbnail';button.prepend(photo);
   });
   document.querySelectorAll('[data-open-handle]').forEach(function(button){button.onclick=function(){document.getElementById('handle-dialog').showModal();};});
   // 沿用六键逻辑，仅用已有图片呈现动作；不启用麦克风或连接真实设备。
   var visual=document.querySelector('.handle-photo');visual.classList.add('handle-visual');
   var pictureNode=visual.querySelector('img'),caption=visual.querySelector('span');
-  var phone=document.createElement('img');phone.src='assets/phone-control.jpg';phone.alt='手机控制界面';phone.className='handle-output-phone';visual.append(phone);
+  var phone=document.createElement('img');phone.loading='lazy';phone.src='assets/phone-control.jpg';phone.alt='手机控制界面';phone.className='handle-output-phone';visual.append(phone);
   var activity=document.createElement('div');activity.className='handle-activity';activity.setAttribute('aria-hidden','true');activity.innerHTML='<i></i><i></i><i></i><i></i><i></i>';visual.append(activity);
   var badge=document.createElement('small');badge.className='handle-visual-badge';badge.textContent='功能演示';visual.append(badge);
   var imageSequence=0;

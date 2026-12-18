@@ -1,5 +1,5 @@
 /* 主板采用官方 STEP 几何；控制板和按键触点按现有照片制作展示模型。 */
-window.createCaneElectronics=function(T){
+window.createCaneElectronics=function(T,boardData){
   'use strict';
   var assemblies=[];
   var colors={pcb:0x17496a,control:0x215747,chip:0x252d32,metal:0xa5b1b7,gold:0xbfa271,ink:0xd9e4db};
@@ -37,7 +37,6 @@ window.createCaneElectronics=function(T){
   }
   // 按实际安装方向：USB/RJ45 朝杆体（−X），主板绕安装法线转向180度，尺寸不缩放。
   var main=new T.Group();main.name='orange-pi';main.position.set(-94.5,18.9,1.014);
-  var boardData=window.ORANGE_PI5_MODEL;
   if(!boardData)throw new Error('Orange Pi 5 官方模型未加载');
   var palette=[0x17486d,0x232a30,0x252c34,0xc8d1d2,0xb3b9a7,0xa9b3ba,0x273139,0xb4bec3,0xb4bec3,0x292e33,0xb0b9bd,0x9daba7,0xa7b4bc,0xaab3b8,0x252d35,0x3b5e51,0xb99b68,0x9eacac,0x313a3f,0x313a3f,0xc5a774,0xbba779,0x263b49,0x26333d,0xd1b383,0xd1b383,0xd1b383,0xd1b383,0x262d35,0xa8b5be,0xa7b4bd,0x374047];
   boardData.parts.forEach(function(part,index){

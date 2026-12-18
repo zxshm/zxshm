@@ -1,11 +1,11 @@
 /* 基于用户总装 STEP 的真实三维展示；拆解位移只服务于结构观察。 */
-window.modelReady = (async function(){
+window.startViewer = async function(data){
   'use strict';
   var canvas=document.getElementById('model-canvas'),surface=document.getElementById('model-surface');
-  var stageBox=document.getElementById('product-explorer'),loading=document.getElementById('model-loading');
+  var stageBox=document.getElementById('product-explorer');
   var T=window.THREE,renderer;
   try{renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});}
-  catch(error){loading.textContent='请在支持 WebGL 的浏览器中打开三维展示。';return;}
+  catch(error){error.viewerMessage='浏览器无法启动 WebGL，请启用硬件加速或查看装配视频。';throw error;}
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   var scene=new T.Scene(),camera=new T.PerspectiveCamera(32,2,1,8000);
@@ -65,10 +65,8 @@ window.modelReady = (async function(){
   });
   var detailOrientations=['compute','orange-pi','cooler','gpio-extension','host-case'];
   var assembly;
-  try{assembly=await window.CaneAssemblyV2.create(T);}
-  catch(error){console.error(error);loading.textContent='无法加载新版模型，请使用新版 Edge 或 Chrome。';return;}
-  model.add(assembly.root);
-  movingNodes=assembly.root.children;
+  try { assembly=await window.CaneAssemblyV2.create(T,data); }
+  catch(error){renderer.dispose();throw error;}
   var highlightMaterials=new Map();
   function highlightMaterial(material,detail){
     if(!material.emissive)return material;
@@ -77,24 +75,55 @@ window.modelReady = (async function(){
     if(!variants.has(detail))variants.set(detail,material.clone());
     return variants.get(detail);
   }
-  movingNodes.forEach(function(node){
-    var id=node.userData.id,part=node.userData.part,detail=detailById.get(id)||part;
-    node.userData.detail=detail;
-    node.traverse(function(child){
-      if(!child.isMesh)return;
-      Object.assign(child.userData,{part:part,id:id,detail:detail});
-      child.material=Array.isArray(child.material)?child.material.map(material=>highlightMaterial(material,detail)):
-        highlightMaterial(child.material,detail);
-      meshes.push(child);
+  function indexParts(){
+    movingNodes=assembly.root.children;
+    meshes=[];
+    highlightMaterials.clear();
+    movingNodes.forEach(function(node){
+      var id=node.userData.id,part=node.userData.part,detail=detailById.get(id)||part;
+      node.userData.detail=detail;
+      node.traverse(function(child){
+        if(!child.isMesh)return;
+        Object.assign(child.userData,{part:part,id:id,detail:detail});
+        child.material=Array.isArray(child.material)?child.material.map(material=>highlightMaterial(material,detail)):
+          highlightMaterial(child.material,detail);
+        meshes.push(child);
+      });
     });
-  });
+  }
+  indexParts();
+  model.add(assembly.root);
+  // 新装配完成后再替换，保留拆解动画、部件选择及相机位置。
+  async function refine(){
+    const next=await window.CaneAssemblyV2.create(T,{
+      controller:window.ESP32_C3_SUPERMINI_MESH,cane:window.CANE_V2_MESH,board:window.ORANGE_PI5_MODEL
+    });
+    next.setExploded(explode);
+    const previous=assembly;
+    assembly=next;
+    model.remove(previous.root);
+    model.add(next.root);
+    indexParts();
+    isolate();
+    const obsolete=new Set();
+    previous.root.traverse(node=>{
+      if(!node.isMesh)return;
+      obsolete.add(node.geometry);
+      for(const material of [node.material].flat()){
+        obsolete.add(material);
+        if(material.map)obsolete.add(material.map);
+      }
+    });
+    obsolete.forEach(item=>item.dispose());
+    stageBox.dataset.quality='full';
+  }
   var width=0,height=0;
   function resize(){
     var bounds=surface.getBoundingClientRect();if(bounds.width<1||bounds.height<1)return;
     width=bounds.width;height=bounds.height;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
     wake();
   }
-  window.productViewer={resize:resize,selectPart:selectPart,inspect:function(){
+  window.productViewer={refine:refine,resize:resize,selectPart:selectPart,inspect:function(){
     var rect=canvas.getBoundingClientRect();
     return {pan:pan.toArray(),angle:angle.toArray(),distance:distance,explode:explode,focused:focusMode,frames:frames,parts:movingNodes.map(function(node){
       var center=new T.Box3().setFromObject(node).getCenter(new T.Vector3()).project(camera);
@@ -266,5 +295,5 @@ window.modelReady = (async function(){
     var moving=playback||angle.distanceTo(targetAngle)>.0001||pan.distanceTo(targetPan)>.001||Math.abs(centerX-targetCenter)>.001||Math.abs(distance-targetDistance)>.001||Math.abs(cardOffset-(selected?.12:0))>.0001||focusCenter.distanceTo(targetFocus)>.001;
     if(moving&&!frameHandle)frameHandle=requestAnimationFrame(render);
   }
-  loading.hidden=true;resize();wake();
-})();
+  stageBox.dataset.quality="lite";resize();wake();
+};
