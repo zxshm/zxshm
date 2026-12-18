@@ -12,9 +12,30 @@
     }
     previousFit();
   };
+  // 首次打开三维拆解时才下载模型。脚本并行下载，按依赖顺序执行。
+  let loading;
+  window.loadAssembly = function () {
+    if (!loading) {
+      const sources = ['assets/vendor/three.min.js', 'assets/cane-v2-mesh.js',
+        'assets/esp32-c3-supermini.js', 'assets/orange-pi5-model.js',
+        'electronics.js', 'assembly-v2.js', 'product3d.js?v=5'];
+      loading = Promise.all(sources.map(src => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.async = false;
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.body.append(script);
+      }))).then(() => window.modelReady).catch(() => {
+        document.getElementById('model-loading').textContent = '三维模型加载失败，请刷新后重试。';
+      });
+    }
+    return loading;
+  };
   const previousShow = window.showPanel;
   window.showPanel = function (id) {
     previousShow(id);
+    if (id === 'assembly') window.loadAssembly();
     if (window.panels.includes(id)) {
       history.replaceState(null, '', location.pathname + location.search + '#' + id);
       if (window.innerWidth <= 760) window.scrollTo({ top: 0, behavior: 'instant' });

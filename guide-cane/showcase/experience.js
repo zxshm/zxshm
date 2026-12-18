@@ -62,7 +62,9 @@
     [['vision-state','视觉：待启动'],['output-state','输出：盲杖端'],['record-state','记录：未开启']].forEach(function(item){var chip=document.getElementById(item[0]);chip.textContent=item[1];chip.classList.remove('enabled');});
     controlResponse('等待按键操作','按下任一功能键，查看对应的交互反馈。');switchVisual('assets/buttons-v2.jpg','按键板实物');
   });
-  document.querySelector('[data-quick-app]').addEventListener('click',function(){showImage('assets/phone-control.jpg','App 管理 · 设备、模式与状态');});
+  document.querySelectorAll('[data-quick-app]').forEach(function(button){
+    button.addEventListener('click',function(){showImage('assets/phone-control.jpg','App 管理 · 设备、模式与状态');});
+  });
   // 页脚始终提供当前位置和实际键盘入口，不增加额外栏目。
   // 播放器外框与原视频比例一致，章节按钮对齐到实际画面边缘。
   var videoColumn=document.querySelector('.video-column'),videoFrame=document.querySelector('.video-frame');

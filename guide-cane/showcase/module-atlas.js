@@ -105,13 +105,12 @@
       }).finally(function(){photoPending=false;});
     }
     photo.addEventListener('click',showPhoto);enlarge.addEventListener('click',showPhoto);
-    modelLink.addEventListener('click',function(){
+    modelLink.addEventListener('click',async function(){
       var item=items[selected];if(!item.part)return;
-      if(!window.productViewer||typeof window.productViewer.selectPart!=='function'){
-        if(typeof window.announce==='function')window.announce('装配模型正在准备，请稍后再试。');return;
-      }
       restoreFocus=false;closeAtlas();
-      if(typeof window.showPanel==='function')window.showPanel('assembly');
+      window.showPanel('assembly');
+      await window.loadAssembly();
+      if(window.currentPanel!=='assembly'||!window.productViewer)return;
       window.productViewer.selectPart(item.model||item.part);
       if(item.id==='reel'){var explode=document.querySelector('[data-assembly-target="1"]');if(explode)explode.click();}
       requestAnimationFrame(function(){var target=document.querySelector('.product-dock [data-part="'+item.part+'"]')||document.getElementById('part-focus');if(target)target.focus({preventScroll:true});});

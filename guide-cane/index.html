@@ -5,8 +5,13 @@
   <base href="./showcase/">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="明途随行智能导盲杖项目介绍。观看实景演示，对比盲道、路口和障碍物识别效果，交互拆解三维样机。">
-  <title>明途随行 · 交互展厅</title>
+  <meta name="description" content="明途随行智能导盲杖项目介绍。观看实景演示，对比盲道、路口和障碍物识别效果，交互拆解三维样机，了解竞赛获奖与国家级大创立项情况。">
+  <title>明途随行 · 智能导盲杖交互展厅</title>
+  <meta property="og:title" content="明途随行 · 智能导盲杖">
+  <meta property="og:description" content="看一段真实道路演示，了解导盲杖如何识别障碍物、引导盲道行走和播报信号灯。">
+  <meta property="og:image" content="https://zxshm.github.io/zxshm/guide-cane/showcase/assets/cane.png">
+  <meta property="og:url" content="https://zxshm.github.io/zxshm/guide-cane/">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="explore.css">
   <link rel="stylesheet" href="refine.css">
@@ -17,7 +22,7 @@
   <link rel="stylesheet" href="module-atlas.css">
   <link rel="stylesheet" href="presentation-sync.css">
   <link rel="stylesheet" href="public-mobile.css">
-  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="intro.css?v=5">
 </head>
 <body>
 <div id="stage">
@@ -32,6 +37,7 @@
       <button data-go="scenes">行走场景</button>
       <button data-go="assembly">三维拆解</button>
       <button data-go="evidence">实物演示</button>
+      <button data-go="achievements">项目成果</button>
     </nav>
     <div class="header-tools">
       <button id="fullscreen" class="tool square" aria-label="进入全屏" title="全屏 / F">⛶</button>
@@ -39,31 +45,39 @@
   </header>
   <main>
     <section class="panel active overview" id="overview" aria-labelledby="overview-title">
-      <div class="hero-copy">
-        <div class="project-summary">
-          <p class="eyebrow">视觉辅助出行 <span>语音引导与振动提醒</span></p>
-          <h1 id="overview-title">明途随行 <em>智能导盲杖</em></h1>
-          <p class="hero-description">遇到障碍物时，导盲杖提醒使用者停步或绕行。偏离盲道时，手柄振动，语音提示向左或向右调整。到达路口后，导盲杖播报行人信号灯的颜色。</p>
+      <div class="intro-head">
+        <div>
+          <h1 id="overview-title">明途随行<span>智能导盲杖</span></h1>
+          <p>导盲杖在设备端实时识别障碍物、盲道和行人信号灯。<br>行走时通过语音和振动提醒避障、纠偏，到达路口后播报灯色。</p>
         </div>
-        <div class="project-work">
-          <h2>端侧视觉识别</h2>
-          <p>摄像头采集前方画面，RK3588 在本地识别障碍物、提取盲道轮廓，并结合连续多帧画面判断信号灯颜色。</p>
-          <div class="hero-actions">
-            <button class="primary" data-go="evidence" id="play-demo"><svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>播放实景演示 <span>01:27</span></button>
-            <button class="text-button" data-go="assembly">拆解三维样机 <span>↗</span></button>
+        <div class="intro-actions">
+          <div>
+            <button data-go="evidence" id="play-demo"><svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>播放实景演示 <span>01:27</span></button>
+            <button class="intro-link" data-go="assembly">三维拆解 <i>↗</i></button>
           </div>
+          <button class="honors-link" data-go="achievements">iCAN 全国总决赛三等奖<span>国家级大创立项</span><i>↗</i></button>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-product">
-          <img src="assets/cane.png" alt="明途随行展开样机实物" fetchpriority="high">
-          <div class="photo-caption">一体式样机 · 展开状态</div>
-        </div>
-      </div>
-      <div class="overview-bottom">
-        <button data-go="scenes"><div><b>道路识别对比</b><span>拖动查看原始画面与识别结果</span></div><i>↗</i></button>
-        <button data-go="forms"><div><b>两种使用方式</b><span>盲杖一体式与腰包分离式</span></div><i>↗</i></button>
-        <button data-go="assembly"><div><b>硬件与装配</b><span>旋转样机，查看各部件实物</span></div><i>↗</i></button>
+      <figure class="prototype">
+        <img src="assets/cane.png" alt="横向展开的明途随行一体式样机，手柄和计算主机在左，折叠杖杆向右延伸" fetchpriority="high">
+        <figcaption>一体式样机 <span>点击标注查看部件实物</span></figcaption>
+        <button class="pin grip" data-open-atlas="handle">手柄按键</button>
+        <button class="pin chip" data-open-atlas="compute">RK3588 主机</button>
+        <button class="pin pole" data-open-atlas="folding">折叠杖杆</button>
+      </figure>
+      <div class="intro-routes">
+        <button data-go="scenes">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 5H5v6m16-6h6v6M5 21v6h6m16-6v6h-6M2 16h28M12 12l-2 8h12l-2-8"/></svg>
+          <span><b>道路识别对比</b>对照原始画面，试听出行提示</span><i>↗</i>
+        </button>
+        <button data-go="forms">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7-13-7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+          <span><b>两种使用方式</b>比较杖身与腰包两种安装方案</span><i>↗</i>
+        </button>
+        <button data-quick-app>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="2" width="18" height="28" rx="4"/><path d="M13 6h6m-5 20h4M11 15l3 3 7-7"/></svg>
+          <span><b>手机端控制</b>校准镜头、切换模式、预览画面</span><i>↗</i>
+        </button>
       </div>
     </section>
 
@@ -72,12 +86,12 @@
       <div class="forms-grid">
         <article class="form-card integrated">
           <div class="form-title"><div><h3>盲杖一体式</h3><p>主机固定于杖身 · 杖内线路连接</p></div></div>
-          <button class="form-photo" aria-label="放大查看产品形态"><img src="assets/folded.png" alt="盲杖一体式折叠样机实物"><span class="image-note">折叠样机 · 点击放大 ↗</span></button>
+          <button class="form-photo" aria-label="放大查看产品形态"><img loading="lazy" src="assets/folded.png" alt="盲杖一体式折叠样机实物"><span class="image-note">折叠样机 · 点击放大 ↗</span></button>
           <div class="form-spec" data-form="integrated"><div class="form-tabs"><button data-form-detail="compute" class="active">计算主机</button><button data-form-detail="camera">摄像头</button><button data-form-detail="handle">手柄与音频</button></div><p class="form-detail" aria-live="polite">主机集成在杖体，独立设备舱便于维护。</p></div>
         </article>
         <article class="form-card crossbody">
           <div class="form-title"><div><h3>腰包分离式</h3><p>主机放入腰包 · 手柄无线交互</p></div></div>
-          <button class="form-photo" aria-label="放大查看产品形态"><img src="assets/waist-current.png" alt="腰包与导盲杖实物组合，相机固定包带，主机置于腰包"><span class="image-note">腰包实物组合 · 点击放大 ↗</span></button>
+          <button class="form-photo" aria-label="放大查看产品形态"><img loading="lazy" src="assets/waist-current.png" alt="腰包与导盲杖实物组合，相机固定包带，主机置于腰包"><span class="image-note">腰包实物组合 · 点击放大 ↗</span></button>
           <div class="form-spec" data-form="crossbody"><div class="form-tabs"><button data-form-detail="compute" class="active">计算主机</button><button data-form-detail="camera">摄像头</button><button data-form-detail="handle">手柄与音频</button></div><p class="form-detail" aria-live="polite">主机放在腰包内，摄像头固定于包带。</p></div>
         </article>
       </div>
@@ -142,6 +156,41 @@
       </div>
       <div class="closing-line"><span>明途随行 · 实景演示</span><a class="original-film" href="https://github.com/zxshm/zxshm/releases/download/guide-cane-demo-v1/guide-cane-final-1080p.mp4">下载原片 · 1080p ↓</a></div>
     </section>
+
+    <section class="panel" id="achievements" aria-labelledby="achievements-title" hidden>
+      <div class="honors-heading">
+        <h2 id="achievements-title">项目成果</h2>
+        <button class="intro-link" data-go="evidence">查看实景演示 <i>↗</i></button>
+      </div>
+      <div class="honors-grid">
+        <article class="grant">
+          <img loading="lazy" src="assets/folded.png" alt="折叠收纳后的明途随行样机">
+          <div>
+            <p>吉林大学 · 2026 年大学生创新创业训练计划</p>
+            <h3>国家级创新训练项目</h3>
+            <p class="grant-title">基于融合传感与嵌入式视觉识别的可折叠智能盲杖辅助系统</p>
+            <p class="grant-id">已立项 <span>项目编号 <code>202610183226</code></span></p>
+          </div>
+        </article>
+        <article class="prizes">
+          <h3>竞赛获奖</h3>
+          <ol class="award-list">
+            <li>
+              <time datetime="2026-11">2026.11</time>
+              <div><b>全国总决赛三等奖</b><p>iCAN 大学生创新创业大赛 · 创新赛道</p></div>
+            </li>
+            <li>
+              <time datetime="2026-10">2026.10</time>
+              <div><b>吉林赛区一等奖</b><p>iCAN 大学生创新创业大赛 · 创新赛道</p></div>
+            </li>
+            <li>
+              <time datetime="2026-08">2026.08</time>
+              <div><b>北部赛区三等奖</b><p>第九届全国大学生嵌入式芯片与系统设计竞赛<br>芯片应用赛道</p></div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <span>明途随行 · 智能导盲杖</span>
@@ -162,20 +211,13 @@
 <dialog id="assembly-video-dialog" aria-labelledby="assembly-video-title"><button class="dialog-close" aria-label="关闭装配视频">×</button><h2 id="assembly-video-title">整机装配演示</h2><video id="assembly-video" controls playsinline preload="none" poster="assets/assembled-v2.jpg" src="assets/总装v2_同步组装动画.mp4"></video><a href="assets/总装v2_同步组装动画.mp4" download>下载当前装配短片 ↗</a><a class="assembly-long-version" href="assets/总装v2_装配动画.mp4" target="_blank" rel="noopener">打开24秒详细版 ↗</a></dialog>
 <dialog id="handle-dialog"><button class="dialog-close" aria-label="关闭手柄体验">×</button><p class="eyebrow">TACTILE CONTROL / 手柄交互</p><h2>熟悉的按键，清晰的反馈。</h2><p class="handle-intro">点击功能键，体验从操作到提示的过程。</p><div class="handle-demo-grid"><div class="control-pad" aria-label="手柄按键功能体验"><button data-control="description" class="pad-top"><small>画面</small><b>介绍</b></button><button data-control="voice" class="pad-left"><small>语音</small><b>交互</b></button><button data-control="vision" class="pad-center"><span>◎</span><b>视觉识别</b></button><button data-control="output" class="pad-right"><small>音频</small><b>输出</b></button><button data-control="record" class="pad-bottom"><small>视频</small><b>记录</b></button><button data-control="pair" class="pad-pair">⌁<small>设备配对</small></button></div><div class="control-response"><div class="handle-photo"><img src="assets/buttons-v2.jpg" alt="实际六键按键组件"><span>按键组件实物</span></div><div class="response-status"><span class="dot"></span><b id="control-state">等待按键操作</b></div><p id="control-message" aria-live="polite">按下任一功能键，查看对应的交互反馈。</p><div class="control-state-chips"><span id="vision-state">视觉：待启动</span><span id="output-state">输出：盲杖端</span><span id="record-state">记录：未开启</span></div></div></div><p class="handle-disclaimer">手柄功能演示 · 点击按键查看反馈</p></dialog>
 <dialog id="connection-dialog"><button class="dialog-close" aria-label="关闭模块组合">×</button><p class="eyebrow">MODULAR / 模块组合</p><h2>选择部件，组合适合的随行方式。</h2><div class="connection-choice"><button data-config="integrated" class="active">盲杖一体</button><button data-config="crossbody">腰包分离</button></div><div class="connection-visual"><div><img id="connection-camera" src="assets/camera-v2.jpg" alt="手柄有线摄像头实物"><b id="connection-camera-label">手柄有线摄像头</b></div><i>→</i><div><img id="connection-compute" src="assets/board-v2.jpg" alt="计算配置"><b id="connection-compute-label">杖身计算主机</b></div><i>↔</i><div><img src="assets/buttons-v2.jpg" alt="手柄按键实物"><b id="connection-control-label">杖内有线串口</b></div></div><div class="connection-bottom"><button class="module-access" data-module-image="battery-v2.jpg" data-module-caption="电池组外观示意 · 根据旧照片整理"><img src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池与电源<br><b>独立供电 · 电量回传</b></span><i>↗</i></button><button class="module-access" data-module-image="imu-v2.jpg" data-module-caption="姿态模块 · 俯仰标定与偏离提醒 · 商家图整理"><img src="assets/imu-v2.jpg" alt="姿态传感器商家图整理"><span>姿态模块<br><b>俯仰标定 · 偏离提醒</b></span><i>↗</i></button><p id="connection-note">按形态选择图像输入、计算主机与手柄交互。</p></div><p class="connection-caption">部件与实物组合 · 按使用场景选择视频输入</p></dialog>
-<script src="assets/vendor/three.min.js"></script>
-<script src="assets/cane-v2-mesh.js"></script>
-<script src="assets/esp32-c3-supermini.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=5"></script>
 <script src="explore.js?v=3"></script>
-<script src="assets/orange-pi5-model.js"></script>
-<script src="electronics.js"></script>
-<script src="assembly-v2.js"></script>
-<script src="product3d.js?v=3"></script>
 <script src="refine.js?v=3"></script>
 <script src="media-viewer.js"></script>
 <script src="booth.js?v=3"></script>
-<script src="experience.js?v=3"></script>
-<script src="module-atlas.js?v=3"></script>
-<script src="public-mobile.js?v=2"></script>
+<script src="experience.js?v=5"></script>
+<script src="module-atlas.js?v=5"></script>
+<script src="public-mobile.js?v=5"></script>
 </body>
 </html>

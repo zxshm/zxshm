@@ -1,6 +1,6 @@
 /* 展厅仅使用本地素材。按键体验为说明功能的示例，不连接实际设备。 */
 'use strict';
-var panels = ['overview','forms','scenes','assembly','evidence'];
+var panels = ['overview','forms','scenes','assembly','evidence','achievements'];
 var currentPanel = 'overview';
 var stage = document.getElementById('stage');
 var statusTimer;
@@ -29,7 +29,7 @@ function showPanel(id) {
   if(id!==currentPanel && window.stopSceneAudio)window.stopSceneAudio();
   var previous=currentPanel;
   currentPanel = id;
-  stage.dataset.theme=['overview','forms','evidence'].includes(id)?'light':'dark';
+  stage.dataset.theme=['forms','evidence'].includes(id)?'light':'dark';
   stage.dataset.panel=id;
   document.querySelectorAll('.panel').forEach(function(panel){
     var active = panel.id === id;
@@ -81,21 +81,21 @@ document.addEventListener('keydown',function(event){
 
 var scenes={
   blind:{
-    title:'盲道引导 · 走向与偏离提醒', headline:'保持行走方向',
+    title:'盲道引导 · 走向与偏离提醒', headline:'偏离盲道时',
     original:'assets/scene-blind-raw-current.png', result:'assets/scene-blind-current.png',compare:true,
-    steps:['找到盲道','识别盲道范围与走向。','判断偏离方向','关注行走方向和盲道占用情况。','提醒调整方向','通过语音与振动，引导回到盲道。'],
+    steps:['找到盲道','分割盲道区域，用 LK 光流跟踪相邻画面中的盲道位置。','判断偏离方向','比较盲道走向与行进方向，判断使用者偏向哪一侧。','提醒调整方向','通过语音与振动，引导回到盲道。'],
     voice:'请沿盲道直行',audio:'assets/audio/blind.wav'
   },
   crosswalk:{
-    title:'路口辅助 · 横道与信号提示',headline:'辅助判断路口状态',
+    title:'路口辅助 · 横道与信号提示',headline:'接近人行横道时',
     original:'assets/scene-crosswalk-raw-current.png',result:'assets/scene-crosswalk-current.png',compare:true,
-    steps:['定位人行横道','找到横道位置，辅助对准通行方向。','观察灯色与来车','结合行人信号灯和周围车辆判断路况。','提示等待与行进','及时提示信号变化、方向偏离和道路风险。'],
+    steps:['定位人行横道','找到横道位置，辅助对准通行方向。','识别远处的信号灯','先定位灯体，再放大灯区识别颜色，结合多帧投票判断灯色。','播报路口信息','播报信号灯颜色，提醒使用者注意来车。'],
     voice:'路口红灯，禁止通行',audio:'assets/audio/crosswalk.wav'
   },
   obstacle:{
-    title:'道路避障 · 目标与通行区域',headline:'关注路线内的风险',
+    title:'道路避障 · 目标与通行区域',headline:'前方有障碍物时',
     original:'assets/scene-obstacle-raw-current.png',result:'assets/scene-obstacle-current.png',compare:true,
-    steps:['识别前方障碍','识别行人、车辆及固定障碍。','关注行进路线','判断障碍是否影响当前行走路线。','优先提醒危险','优先传达需要立即注意的路况。'],
+    steps:['识别前方障碍','在 RK3588 上运行 YOLO 检测模型，识别行人、车辆和固定障碍物。','判断是否挡路','结合障碍物在画面中的位置，区分路边物体和挡在前方的障碍。','提示避让','障碍物挡住去路时，提示停步或绕行。'],
     voice:'小心眼前障碍物',audio:'assets/audio/obstacle.wav'
   }
 };

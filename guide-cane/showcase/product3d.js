@@ -1,5 +1,5 @@
 /* 基于用户总装 STEP 的真实三维展示；拆解位移只服务于结构观察。 */
-(async function(){
+window.modelReady = (async function(){
   'use strict';
   var canvas=document.getElementById('model-canvas'),surface=document.getElementById('model-surface');
   var stageBox=document.getElementById('product-explorer'),loading=document.getElementById('model-loading');
