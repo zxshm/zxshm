@@ -2,7 +2,6 @@
 'use strict';
 var panels = ['overview','forms','scenes','assembly','evidence'];
 var currentPanel = 'overview';
-var tourTimer = null;
 var stage = document.getElementById('stage');
 var statusTimer;
 
@@ -49,35 +48,13 @@ function showPanel(id) {
     activePanel.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
   }
 }
-function stopTour() {
-  if(tourTimer) clearInterval(tourTimer);
-  tourTimer = null;
-  document.getElementById('tour').setAttribute('aria-pressed','false');
-  document.querySelector('#tour span').textContent = '自动巡展';
-  document.getElementById('tour-progress').classList.remove('running');
-}
-function toggleTour() {
-  if(tourTimer){stopTour();return;}
-  if(window.stopSceneAudio)window.stopSceneAudio();
-  document.getElementById('demo-video').pause();
-  tourTimer = setInterval(function(){showPanel(panels[(panels.indexOf(currentPanel)+1)%panels.length]);},18000);
-  document.getElementById('tour').setAttribute('aria-pressed','true');
-  document.querySelector('#tour span').textContent = '暂停巡展';
-  document.getElementById('tour-progress').classList.add('running');
-  announce('已开启巡展。操作交互控件即可暂停。');
-}
 document.addEventListener('click',function(event){
-  var tour = event.target.closest('#tour');
-  if(tour){toggleTour();return;}
-  if(event.target.closest('button,a,input,[role=slider]') && !event.target.closest('#fullscreen')) stopTour();
   var go=event.target.closest('[data-go]');
   if(go) showPanel(go.dataset.go);
 });
-document.addEventListener('input',stopTour);
-document.getElementById('demo-video').addEventListener('play',stopTour);
 window.addEventListener('resize',fitStage);
 document.addEventListener('visibilitychange',function(){
-  if(document.hidden){stopTour();document.getElementById('demo-video').pause();}
+  if(document.hidden){document.getElementById('demo-video').pause();}
 });
 async function toggleFullscreen(){
   try {
@@ -94,12 +71,12 @@ document.addEventListener('keydown',function(event){
   if(event.ctrlKey||event.metaKey||event.altKey)return;
   if(event.target.matches('input,textarea,video,[role=slider]') || document.querySelector('dialog[open]')) return;
   if(['ArrowUp','ArrowLeft','ArrowDown','ArrowRight','PageUp','PageDown'].includes(event.key)){
-    event.preventDefault();stopTour();
+    event.preventDefault();
     var direction=['ArrowUp','ArrowLeft','PageUp'].includes(event.key)?-1:1;
     showPanel(panels[Math.max(0,Math.min(panels.length-1,panels.indexOf(currentPanel)+direction))]);
   }
   if(event.key.toLowerCase()==='f'){event.preventDefault();toggleFullscreen();}
-  if(event.key==='Home'){event.preventDefault();stopTour();showPanel('overview');}
+  if(event.key==='Home'){event.preventDefault();showPanel('overview');}
 });
 
 var scenes={
@@ -159,7 +136,7 @@ function setScene(id){
     rawNode.src=data.original;rawNode.alt='与识别结果对应的原始道路画面';resultNode.src=data.result;resultNode.alt=data.title;
     comparison.setAttribute('aria-busy','false');if(window.fitComparison)window.fitComparison();
     if(changed&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){comparison.getAnimations().forEach(function(a){a.cancel();});comparison.animate([{opacity:.4},{opacity:1}],{duration:200});}
-  }).catch(function(){if(revision===sceneRevision){comparison.setAttribute('aria-busy','false');announce('道路图片未能载入，请确认展示包已完整解压。');}});
+  }).catch(function(){if(revision===sceneRevision){comparison.setAttribute('aria-busy','false');announce('道路图片未能载入，请检查网络后重试。');}});
 }
 document.querySelectorAll('[data-scene]').forEach(function(button){button.addEventListener('click',function(){setScene(button.dataset.scene);});});
 
@@ -172,6 +149,9 @@ function showImage(src,caption){
 }
 // 场景放大由 experience.js 保留同一组原图、识别结果与分隔柄。
 document.getElementById('app-preview-button').addEventListener('click',function(){showImage('assets/phone-control.jpg','手机控制 · 视觉识别、画面介绍与语音交互');});
+document.getElementById('footer-app').addEventListener('click',function(){
+  document.getElementById('app-preview-button').click();
+});
 document.getElementById('help-button').addEventListener('click',function(){document.getElementById('help-dialog').showModal();});
 document.querySelectorAll('.dialog-close').forEach(function(button){button.addEventListener('click',function(){button.closest('dialog').close();});});
 document.querySelectorAll('dialog').forEach(function(dialog){dialog.addEventListener('click',function(event){

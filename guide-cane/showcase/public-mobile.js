@@ -16,12 +16,23 @@
   window.showPanel = function (id) {
     previousShow(id);
     if (window.panels.includes(id)) {
-      history.replaceState(null, '', '#' + id);
+      history.replaceState(null, '', location.pathname + location.search + '#' + id);
       if (window.innerWidth <= 760) window.scrollTo({ top: 0, behavior: 'instant' });
     }
   };
   window.addEventListener('resize', window.fitStage);
-  window.addEventListener('hashchange', () => window.showPanel(location.hash.slice(1)));
+  // 旧的分享地址仍可直接定位到演示区。首次访问不自动发声。
+  function openSection() {
+    const name = location.hash.slice(1);
+    window.showPanel(name === 'video' ? 'evidence' : name || 'overview');
+  }
+  window.addEventListener('hashchange', openSection);
   window.fitStage();
-  if (window.panels.includes(location.hash.slice(1))) window.showPanel(location.hash.slice(1));
+  if (location.hash) openSection();
+
+  // 在同一次用户点击中启动展厅已有的播放器，保留暂停位置。
+  const video = document.getElementById('demo-video');
+  document.getElementById('play-demo').addEventListener('click', () => {
+    video.play().catch(() => window.announce('请点击播放器继续观看'));
+  });
 })();

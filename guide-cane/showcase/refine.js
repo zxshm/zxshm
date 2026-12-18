@@ -69,8 +69,6 @@
   document.getElementById('video-fullscreen').onclick=function(){if(video.requestFullscreen)video.requestFullscreen().catch(function(){announce('可使用播放器内的全屏按钮。');});};
   var runtime=document.createElement('dialog');runtime.id='runtime-dialog';runtime.setAttribute('aria-labelledby','runtime-title');runtime.innerHTML='<button class="dialog-close" aria-label="关闭性能实测">×</button><p class="eyebrow">板端视觉实测</p><h2 id="runtime-title">视觉流水线处理帧率</h2><div class="runtime-stats"><div><span>道路避障</span><strong>30.03 <small>FPS</small></strong></div><div><span>盲道引导</span><strong>26.03 <small>FPS</small></strong></div><div><span>路口辅助</span><strong>30.03 <small>FPS</small></strong></div></div><div class="runtime-input"><span>测试条件</span><b>有线1080P · 室内静置 · 19类开启</b></div><p class="runtime-conditions">普通模式5分钟，盲道、过街模式各30秒。帧率为视觉流水线处理帧率。</p>';
   document.body.append(runtime);runtime.querySelector('button').onclick=function(){runtime.close();};runtime.onclick=function(event){var rect=runtime.getBoundingClientRect();if(event.target===runtime&&(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom))runtime.close();};document.getElementById('runtime-open').onclick=function(){runtime.showModal();};
-  document.querySelector('#help-dialog h2').textContent='展位操作';
-  document.querySelectorAll('#help-dialog p')[1].textContent='方向键切换栏目。三维模型：左键旋转、右键或 Shift＋左键平移、滚轮缩放；也可选“平移”再拖动。选择部件后可进入特写。照片支持滚轮缩放、拖动平移与双击复位；触屏支持双指操作。';
   document.querySelector('#handle-dialog h2').textContent='手边的六个按键';document.querySelector('#handle-dialog .eyebrow').textContent='手柄操作';document.querySelector('.handle-intro').textContent='点击按键查看反馈';
   document.getElementById('handle-demo-open').childNodes[0].textContent='体验手柄按键 ';
   setScene('obstacle');

@@ -1,9 +1,9 @@
 # 明途随行 · 项目作品展示
 
-多级视觉智能导盲系统的公开展示入口，包含最终演示视频、道路识别对比、双形态设计与三维互动展厅。
+明途随行在设备端识别道路障碍、盲道和行人信号灯，通过语音和振动辅助出行。展厅内可播放实景视频、对比识别画面、拆解三维样机并查看配套应用。
 
-- [项目主页与视频](https://zxshm.github.io/zxshm/guide-cane/)
-- [原互动展厅](https://zxshm.github.io/zxshm/guide-cane/showcase/)
+- [项目介绍与交互展厅](https://zxshm.github.io/zxshm/guide-cane/)
+- [实景演示视频](https://zxshm.github.io/zxshm/guide-cane/#evidence)
 - [原画质视频](https://github.com/zxshm/zxshm/releases/download/guide-cane-demo-v1/guide-cane-final-1080p.mp4)
 
 ## 视频
@@ -14,15 +14,8 @@
 
 视频展示道路录像和识别结果；互动展厅的手柄操作为功能体验，不连接实物设备。
 
-## 公开范围
-
-本目录只包含经授权的演示视频、静态展示网页及其所需资源。模型训练、设备服务、应用私有源码、凭据与内部配置均不在本展示仓库中。
-
 ## 展厅与素材
 
-展厅保留产品全景、双形态设计、行走场景、三维总装及部件图鉴。公开版增加了手机竖屏排版，主视频统一为最终版本。
-
-- 展厅原制作版本：2026 年 11 月国赛展示版本。
 - Three.js：MIT License，版权与许可见 `showcase/assets/vendor/THREE-LICENSE.txt`。
 - Orange Pi 5 机械模型来源：[Orange Pi 官方资料](http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/service-and-support/Orange-pi-5.html)。
 - ESP32-C3 SuperMini 网格来源：Josselin Hefti 的 [ESP32 C3 Super mini MODEL](https://www.printables.com/model/1360390-esp32-c3-super-mini-model)，原模型标注 CC0 1.0。

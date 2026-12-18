@@ -1,4 +1,4 @@
-/* 原始装配帧、真实部件和网页功能体验共同构成展位交互。 */
+/* 原始装配帧、真实部件和网页功能体验共同构成产品交互。 */
 'use strict';
 
 var dragHandle=document.getElementById('compare-line');
@@ -8,7 +8,7 @@ function dragComparison(event){
 }
 dragHandle.addEventListener('pointerdown',function(event){
   if(event.button!==0)return;
-  event.preventDefault();stopTour();
+  event.preventDefault();
   dragHandle.setPointerCapture(event.pointerId);
   dragHandle.classList.add('dragging');
   dragComparison(event);
@@ -22,7 +22,7 @@ dragHandle.addEventListener('pointerup',finishComparison);
 dragHandle.addEventListener('pointercancel',finishComparison);
 dragHandle.addEventListener('keydown',function(event){
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-  event.preventDefault();event.stopPropagation();stopTour();
+  event.preventDefault();event.stopPropagation();
   updateComparison(event.key==='Home'?0:event.key==='End'?100:comparisonValue+(event.key==='ArrowLeft'?-5:5));
 });
 // 静态内容不接受鼠标焦点、文字插入点或浏览器原生图片拖拽。

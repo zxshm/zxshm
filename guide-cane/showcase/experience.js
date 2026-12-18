@@ -1,10 +1,9 @@
-/* 巡展操作：同帧大图对比、部件直达和六键可视反馈。 */
+/* 页面操作：同帧大图对比、部件直达和六键可视反馈。 */
 (function(){
   'use strict';
   var assemblyDialog=document.getElementById('assembly-video-dialog');
   var assemblyVideo=document.getElementById('assembly-video');
   document.querySelector('[data-open-assembly-video]').addEventListener('click',function(){
-    stopTour();
     document.getElementById('demo-video').pause();
     assemblyDialog.showModal();
   });
@@ -18,7 +17,7 @@
   document.body.append(expanded);
   enlarge.addEventListener('click',function(){
     if(expanded.open){expanded.close();return;}
-    stopTour();expanded.append(picture);expanded.showModal();
+    expanded.append(picture);expanded.showModal();
     enlarge.textContent='收起对比 ↙';window.fitComparison();document.getElementById('compare-line').focus({preventScroll:true});
   });
   expanded.querySelector('.dialog-close').onclick=function(){expanded.close();};
@@ -65,10 +64,14 @@
   });
   document.querySelector('[data-quick-app]').addEventListener('click',function(){showImage('assets/phone-control.jpg','App 管理 · 设备、模式与状态');});
   // 页脚始终提供当前位置和实际键盘入口，不增加额外栏目。
-  var help=document.getElementById('help-button');help.textContent='操作说明 · 方向键翻页';
   // 播放器外框与原视频比例一致，章节按钮对齐到实际画面边缘。
   var videoColumn=document.querySelector('.video-column'),videoFrame=document.querySelector('.video-frame');
   function fitVideo(){
+    if (window.innerWidth <= 760) {
+      videoColumn.style.removeProperty('--video-width');
+      videoFrame.style.removeProperty('height');
+      return;
+    }
     var caption=document.querySelector('.video-caption'),chapters=document.querySelector('.demo-chapters');
     var available=videoColumn.clientHeight-caption.offsetHeight-chapters.offsetHeight-34;
     if(available<=0)return;var width=Math.min(videoColumn.clientWidth,available*16/9);

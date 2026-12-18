@@ -60,7 +60,6 @@
     }
     dialog.querySelectorAll('[data-category]').forEach(function(button){button.addEventListener('click',function(){filter(button.dataset.category);});});
     function pauseMedia(){
-      if(typeof window.stopTour==='function')window.stopTour();
       if(typeof window.stopSceneAudio==='function')window.stopSceneAudio();
       var video=document.getElementById('demo-video');if(video)video.pause();
     }

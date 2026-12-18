@@ -2,7 +2,7 @@
 
 ### 项目作品
 
-- **[明途随行 · 多级视觉智能导盲系统](https://zxshm.github.io/zxshm/guide-cane/)**：观看最终演示视频，体验道路识别对比与三维互动展厅。
+- **[明途随行 · 多级视觉智能导盲系统](https://zxshm.github.io/zxshm/guide-cane/)**：在交互展厅观看实景演示、对比道路识别效果并拆解三维样机。
 
 <!--
 **zxshm/zxshm** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.

@@ -1,31 +1,181 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-format="auto">
 <head>
   <meta charset="utf-8">
+  <base href="./showcase/">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="明途随行：多级视觉智能导盲系统。观看86.9秒项目视频，体验道路识别、双形态设计与三维互动展厅。">
-  <title>明途随行 · 项目作品展示</title>
-  <link rel="icon" href="showcase/assets/team-logo.png">
-  <link rel="stylesheet" href="portfolio.css">
+  <meta name="description" content="明途随行智能导盲杖项目介绍。观看实景演示，对比盲道、路口和障碍物识别效果，交互拆解三维样机。">
+  <title>明途随行 · 交互展厅</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="refine.css">
+  <link rel="stylesheet" href="media-viewer.css">
+  <link rel="stylesheet" href="booth.css">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="module-atlas.css">
+  <link rel="stylesheet" href="presentation-sync.css">
+  <link rel="stylesheet" href="public-mobile.css">
+  <link rel="stylesheet" href="intro.css">
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="./"><img src="showcase/assets/team-logo.png" alt="汪汪领航团队标志"><span>明途随行</span></a><a class="header-link" href="https://github.com/zxshm" target="_blank" rel="noopener">GitHub ↗</a></header>
+<div id="stage">
+  <header class="header">
+    <button class="brand" data-go="overview" aria-label="明途随行，返回项目介绍">
+      <span class="brand-mark"><img src="assets/team-logo.png" alt="明途随行标志"></span>
+      <span>明途随行</span>
+    </button>
+    <nav class="nav" aria-label="展厅内容">
+      <button data-go="overview" class="active">项目介绍</button>
+      <button data-go="forms">产品形态</button>
+      <button data-go="scenes">行走场景</button>
+      <button data-go="assembly">三维拆解</button>
+      <button data-go="evidence">实物演示</button>
+    </nav>
+    <div class="header-tools">
+      <button id="fullscreen" class="tool square" aria-label="进入全屏" title="全屏 / F">⛶</button>
+    </div>
+  </header>
   <main>
-    <section class="intro" aria-labelledby="project-title">
-      <div class="intro-copy"><p class="eyebrow">PROJECT SHOWCASE · 项目作品</p><h1 id="project-title">明途随行</h1><p class="lead">多级视觉智能导盲系统</p><p class="description">把道路画面转化为可听、可感知的行动提示，结合嵌入式视觉、语音与振动反馈，以及手机端设备管理。</p><div class="tags"><span>嵌入式视觉</span><span>模型训练与部署</span><span>Flutter</span><span>模块化硬件</span></div><div class="actions"><a class="primary" href="#video">观看项目视频 <span>↓</span></a><a class="secondary" href="showcase/">进入互动展厅 <span>↗</span></a></div></div>
-      <div class="intro-photo"><img src="showcase/assets/cane.png" alt="明途随行导盲杖样机实物"><span>样机实物 · 盲杖一体式</span></div>
+    <section class="panel active overview" id="overview" aria-labelledby="overview-title">
+      <div class="hero-copy">
+        <div class="project-summary">
+          <p class="eyebrow">视觉辅助出行 <span>语音引导与振动提醒</span></p>
+          <h1 id="overview-title">明途随行 <em>智能导盲杖</em></h1>
+          <p class="hero-description">遇到障碍物时，导盲杖提醒使用者停步或绕行。偏离盲道时，手柄振动，语音提示向左或向右调整。到达路口后，导盲杖播报行人信号灯的颜色。</p>
+        </div>
+        <div class="project-work">
+          <h2>端侧视觉识别</h2>
+          <p>摄像头采集前方画面，RK3588 在本地识别障碍物、提取盲道轮廓，并结合连续多帧画面判断信号灯颜色。</p>
+          <div class="hero-actions">
+            <button class="primary" data-go="evidence" id="play-demo"><svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>播放实景演示 <span>01:27</span></button>
+            <button class="text-button" data-go="assembly">拆解三维样机 <span>↗</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-product">
+          <img src="assets/cane.png" alt="明途随行展开样机实物" fetchpriority="high">
+          <div class="photo-caption">一体式样机 · 展开状态</div>
+        </div>
+      </div>
+      <div class="overview-bottom">
+        <button data-go="scenes"><div><b>道路识别对比</b><span>拖动查看原始画面与识别结果</span></div><i>↗</i></button>
+        <button data-go="forms"><div><b>两种使用方式</b><span>盲杖一体式与腰包分离式</span></div><i>↗</i></button>
+        <button data-go="assembly"><div><b>硬件与装配</b><span>旋转样机，查看各部件实物</span></div><i>↗</i></button>
+      </div>
     </section>
-    <section class="video-section" id="video" aria-labelledby="video-title">
-      <div class="section-heading"><div><p class="eyebrow">WATCH THE DEMO</p><h2 id="video-title">86.9 秒，了解它如何工作</h2></div><span class="video-format">流畅播放版 · 原片 1080p</span></div>
-      <div class="video-frame"><video id="project-video" controls playsinline preload="metadata" poster="showcase/assets/demo-poster.jpg"><source src="assets/demo.mp4" type="video/mp4">您的浏览器不支持视频播放，可通过下方链接下载观看。</video></div>
-      <div class="chapters" aria-label="选择视频章节"><button type="button" data-time="0"><span>00:00</span>画面介绍</button><button type="button" data-time="10.4"><span>00:10</span>盲道引导</button><button type="button" data-time="46.9"><span>00:47</span>路口辅助</button><a href="https://github.com/zxshm/zxshm/releases/download/guide-cane-demo-v1/guide-cane-final-1080p.mp4">下载原画质视频 ↗</a></div>
-      <p class="video-note">道路录像与识别结果的功能展示，包含语音提示、状态与多视角画面。</p>
-      <p class="playback-status" id="playback-status" role="status" hidden>如当前网络暂时无法加载视频，可打开<a href="https://github.com/zxshm/zxshm/releases/tag/guide-cane-demo-v1">视频下载页</a>观看。</p>
+
+    <section class="panel forms" id="forms" aria-labelledby="forms-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">产品形态</p><h2 id="forms-title">两种随行方式</h2></div><button class="text-button" data-open-connection>查看模块组合 ↗</button></div>
+      <div class="forms-grid">
+        <article class="form-card integrated">
+          <div class="form-title"><div><h3>盲杖一体式</h3><p>主机固定于杖身 · 杖内线路连接</p></div></div>
+          <button class="form-photo" aria-label="放大查看产品形态"><img src="assets/folded.png" alt="盲杖一体式折叠样机实物"><span class="image-note">折叠样机 · 点击放大 ↗</span></button>
+          <div class="form-spec" data-form="integrated"><div class="form-tabs"><button data-form-detail="compute" class="active">计算主机</button><button data-form-detail="camera">摄像头</button><button data-form-detail="handle">手柄与音频</button></div><p class="form-detail" aria-live="polite">主机集成在杖体，独立设备舱便于维护。</p></div>
+        </article>
+        <article class="form-card crossbody">
+          <div class="form-title"><div><h3>腰包分离式</h3><p>主机放入腰包 · 手柄无线交互</p></div></div>
+          <button class="form-photo" aria-label="放大查看产品形态"><img src="assets/waist-current.png" alt="腰包与导盲杖实物组合，相机固定包带，主机置于腰包"><span class="image-note">腰包实物组合 · 点击放大 ↗</span></button>
+          <div class="form-spec" data-form="crossbody"><div class="form-tabs"><button data-form-detail="compute" class="active">计算主机</button><button data-form-detail="camera">摄像头</button><button data-form-detail="handle">手柄与音频</button></div><p class="form-detail" aria-live="polite">主机放在腰包内，摄像头固定于包带。</p></div>
+        </article>
+      </div>
+      <div class="shared-strip"><span>共用视觉与提示能力</span><div>有线摄像头 · 无线摄像头 · 无线眼镜，按场景选一路视频输入</div></div>
+      <div class="capability-strip" aria-label="操作、反馈与佩戴辅助"><button data-open-atlas="handle"><img src="assets/buttons-v2.jpg" alt=""><span><b>实体按键</b><small>常用功能直达</small></span></button><button data-open-atlas="microphone"><img src="assets/microphone-current.png" alt=""><span><b>语音交互</b><small>提问与设置</small></span></button><button data-quick-app><img src="assets/phone-control.jpg" alt=""><span><b>App 管理</b><small>设备与模式</small></span></button><button data-open-atlas="speaker"><img src="assets/speaker-current.png" alt=""><span><b>语音播报</b><small>手杖 / 手机 / 耳机</small></span></button><button data-open-atlas="vibration"><img src="assets/vibration-current.png" alt=""><span><b>振动提醒</b><small>分级触觉反馈</small></span></button><button data-open-atlas="attitude"><img src="assets/imu-v2.jpg" alt=""><span><b>佩戴校准</b><small>俯仰角度提醒</small></span></button></div>
     </section>
-    <section class="explore-section" aria-labelledby="explore-title"><div><p class="eyebrow">EXPLORE THE PROJECT</p><h2 id="explore-title">继续探索产品与交互</h2><p>查看双形态设计，拖动对比道路识别结果，旋转与拆解三维模型，体验手柄按键和语音提示。</p><a class="primary" href="showcase/">打开原互动展厅 <span>↗</span></a></div><div class="feature-list"><a href="showcase/#forms"><b>01</b><div><h3>盲杖一体与腰包分离</h3><p>感知、计算与交互模块按佩戴方式组合。</p></div><span>↗</span></a><a href="showcase/#scenes"><b>02</b><div><h3>道路画面与行动提示</h3><p>查看盲道、路口和障碍物的识别前后对比。</p></div><span>↗</span></a><a href="showcase/#assembly"><b>03</b><div><h3>三维总装与部件图鉴</h3><p>旋转、缩放、拆解，并查看对应实物照片。</p></div><span>↗</span></a></div></section>
+
+    <section class="panel scenes" id="scenes" aria-labelledby="scenes-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">行走辅助</p><h2 id="scenes-title">道路画面与行动提示</h2></div><p>拖动图中分隔线，查看识别前后</p></div>
+      <div class="scene-grid">
+        <div class="scene-choices" role="tablist" aria-label="选择行走场景">
+          <button class="scene-choice active" data-scene="obstacle" role="tab" aria-selected="true"><b>道路避障</b><p>停止 / 绕行 · 关注前方障碍</p><i>↗</i></button>
+          <button class="scene-choice" data-scene="blind" role="tab" aria-selected="false"><b>盲道引导</b><p>保持 / 纠偏 · 沿盲道方向行走</p><i>↗</i></button>
+          <button class="scene-choice" data-scene="crosswalk" role="tab" aria-selected="false"><b>路口辅助</b><p>信号提示 / 过街辅助</p><i>↗</i></button>
+        </div>
+        <div class="scene-picture">
+          <div class="picture-header"><span class="dot"></span><b id="scene-picture-label">盲道区域提取</b><span>功能场景展示</span></div>
+          <div class="comparison" id="comparison">
+            <img id="scene-original" src="assets/scene-blind-raw-current.png" alt="道路原始画面">
+            <div class="result-layer" id="result-layer"><img id="scene-result" src="assets/scene-blind-current.png" alt="盲道区域分割结果"></div>
+            <button class="compare-line" id="compare-line" role="slider" aria-label="拖动分隔柄，对比原图与识别结果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-orientation="horizontal"><span>↔</span></button>
+            <span class="image-side original-side">原始画面</span><span class="image-side result-side">识别结果</span>
+          </div>
+          <div class="picture-bottom"><div class="comparison-presets" aria-label="选择对比方式"><button data-compare="100">原图</button><button data-compare="50">对比</button><button data-compare="0">识别</button></div><button id="enlarge-scene" class="text-button">放大对比 ↗</button></div>
+        </div>
+        <div class="scene-explanation">
+          <p class="eyebrow">提示过程</p>
+          <h3 id="scene-headline">看见盲道，<br>更关注行走方向。</h3>
+          <div class="reason-step"><span>1</span><div><b id="sense-title">提取通行区域</b><p id="sense-text">分割盲道范围，分析近端位置与远端走向。</p></div></div>
+          <div class="reason-step"><span>2</span><div><b id="judge-title">结合连续状态</b><p id="judge-text">确认偏离与回正，结合区域占用和短时丢失处理。</p></div></div>
+          <div class="reason-step"><span>3</span><div><b id="feedback-title">传达明确行动</b><p id="feedback-text">以方向纠偏与振动提醒，辅助保持行走路线。</p></div></div>
+          <button class="voice-example" id="voice-play" aria-label="试听提示语音示例" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="voice-copy"><small>提示语音示例 · 点击试听</small><b id="voice-example">请沿盲道直行</b></span><span class="voice-action" aria-hidden="true">▶</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel assembly product-exploration" id="assembly" aria-labelledby="assembly-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">产品探索</p><h2 id="assembly-title">总装与部件</h2></div><div class="explore-actions"><button class="text-button" data-open-assembly-video>装配视频 ▶</button><button class="text-button" data-open-handle>体验手柄 ↗</button><button class="atlas-entry" data-open-atlas>部件图鉴 <span>18</span></button><button class="text-button" data-open-connection>模块组合 ↗</button></div></div>
+      <div class="product-explorer" id="product-explorer">
+        <div id="model-surface" class="model-surface" aria-label="可旋转的总装 v2 三维模型"><canvas id="model-canvas" aria-label="明途随行三维装配模型"></canvas><p id="model-loading">正在载入产品模型…</p></div>
+        <div class="model-kicker">点击部件看实物 · 拖动旋转 · 右键平移</div>
+        <div class="product-controls"><div class="segmented"><button data-assembly-target="1" aria-pressed="false">拆解</button><button data-assembly-target="0" aria-pressed="true">组装</button></div><div class="segmented"><button data-view="core" aria-pressed="true">部件</button><button data-view="whole" aria-pressed="false">整机</button></div><div class="segmented"><button data-gesture="rotate" aria-pressed="true">旋转</button><button data-gesture="pan" aria-pressed="false">平移</button></div><button id="assembly-reset" class="tool" aria-label="恢复产品初始视角">↺</button></div>
+        <div id="model-tooltip" class="model-tooltip" hidden></div>
+        <article class="product-peek" id="product-peek" hidden><button id="peek-close" class="peek-close" aria-label="收起部件介绍">×</button><div class="peek-photo"><button id="part-enlarge" aria-label="放大部件图片"><img id="part-image" src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池组外观示意 ↗</span></button></div><div class="peek-gallery" id="part-gallery"></div><div class="peek-copy"><h3 id="part-title">电池与电源</h3><p id="part-description"></p><div id="part-tags" class="part-tags"></div><button id="handle-demo-open" class="primary" hidden>按一按，体验手柄 <span>↗</span></button><button id="connection-open" class="text-button">查看模块组合 ↗</button></div></article>
+        <div class="product-dock" aria-label="选择产品部件">
+          <button data-part="rod"><img src="assets/rods-v2.jpg" alt="折叠杖杆实物"><span>折叠结构</span></button>
+          <button data-part="compute"><img src="assets/board-v2.jpg" alt="杖身计算板实物"><span>主机与散热</span></button>
+          <button data-part="handle"><img src="assets/handle-outside-v2.jpg" alt="手柄外壳外侧"><span>手柄</span></button>
+          <button data-part="camera"><img src="assets/camera-v2.jpg" alt="手柄摄像头实物"><span>摄像头</span></button>
+          <button data-part="power"><img src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池与电源</span></button>
+          <button data-part="reel"><img src="assets/reel-v2.jpg" alt="方形伸缩线盒实物"><span>伸缩线盒</span></button>
+        </div>
+        <div class="model-bottom"><span id="assembly-phase">点击部件查看实物</span><label>拆解进度 <input id="assembly-progress" type="range" min="0" max="100" value="0" aria-label="模型拆解进度"></label></div>
+      </div>
+    </section>
+
+    <section class="panel evidence" id="evidence" aria-labelledby="evidence-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">实物演示</p><h2 id="evidence-title">从盲道引导到路口辅助</h2></div><button class="text-button" id="runtime-open">性能实测 ↗</button></div>
+      <div class="evidence-grid">
+        <div class="video-column"><div class="video-frame"><video id="demo-video" controls preload="metadata" playsinline poster="assets/demo-poster.jpg"><source src="../assets/demo.mp4" type="video/mp4">请使用支持 MP4 的现代浏览器。</video></div><div class="video-caption"><b>道路实景与识别结果</b><span id="video-duration">实物演示</span></div><div class="demo-chapters" aria-label="实物视频章节"><button data-time="0"><small>00:00</small>画面介绍</button><button data-time="10.4"><small>00:10</small>盲道引导</button><button data-time="46.9"><small>00:47</small>路口辅助</button><button id="video-fullscreen">放大播放 ↗</button></div></div>
+        <div class="evidence-copy"><p class="eyebrow">手机控制</p><button id="app-preview-button" class="app-photo" aria-label="放大 APP 操作界面"><img src="assets/phone-control.jpg" alt="明途随行手机控制界面"><span>点击查看 ↗</span></button><p class="app-caption">切换识别模式 · 校准镜头 · 查看实时画面</p></div>
+      </div>
+      <div class="closing-line"><span>明途随行 · 实景演示</span><a class="original-film" href="https://github.com/zxshm/zxshm/releases/download/guide-cane-demo-v1/guide-cane-final-1080p.mp4">下载原片 · 1080p ↓</a></div>
+    </section>
   </main>
-  <footer><span>明途随行 · 汪汪领航</span><span>项目演示视频与互动展厅</span><a href="https://github.com/zxshm/zxshm/tree/main/guide-cane" target="_blank" rel="noopener">查看展示资源 ↗</a></footer>
-  <script src="portfolio.js"></script>
+  <footer class="footer">
+    <span>明途随行 · 智能导盲杖</span>
+    <div class="footer-actions"><button id="footer-app">查看配套应用 ↗</button><button id="help-button">操作说明</button><span class="format-label" id="format-label"></span></div>
+  </footer>
+</div>
+<dialog id="media-dialog"><button class="dialog-close" aria-label="关闭放大视图">×</button><img id="dialog-image" alt=""><p id="dialog-caption"></p></dialog>
+<dialog id="help-dialog">
+  <button class="dialog-close" aria-label="关闭操作说明">×</button>
+  <h2>操作说明</h2>
+  <p><b>行走场景</b>　拖动画面中的分隔线，对比原图与识别结果。点击语音按钮试听提示。</p>
+  <p><b>三维拆解</b>　拖动旋转样机，用滚轮或双指缩放。点击部件可查看实物照片和功能说明。</p>
+  <p><b>实物演示</b>　选择视频下方的章节，可直接观看盲道引导或路口辅助。</p>
+  <p>方向键切换栏目，Home 返回项目介绍，F 切换全屏，Esc 关闭弹窗。</p>
+</dialog>
+<div role="status" id="status-message" class="status-message"></div>
+<audio id="scene-audio" preload="none"></audio>
+<dialog id="assembly-video-dialog" aria-labelledby="assembly-video-title"><button class="dialog-close" aria-label="关闭装配视频">×</button><h2 id="assembly-video-title">整机装配演示</h2><video id="assembly-video" controls playsinline preload="none" poster="assets/assembled-v2.jpg" src="assets/总装v2_同步组装动画.mp4"></video><a href="assets/总装v2_同步组装动画.mp4" download>下载当前装配短片 ↗</a><a class="assembly-long-version" href="assets/总装v2_装配动画.mp4" target="_blank" rel="noopener">打开24秒详细版 ↗</a></dialog>
+<dialog id="handle-dialog"><button class="dialog-close" aria-label="关闭手柄体验">×</button><p class="eyebrow">TACTILE CONTROL / 手柄交互</p><h2>熟悉的按键，清晰的反馈。</h2><p class="handle-intro">点击功能键，体验从操作到提示的过程。</p><div class="handle-demo-grid"><div class="control-pad" aria-label="手柄按键功能体验"><button data-control="description" class="pad-top"><small>画面</small><b>介绍</b></button><button data-control="voice" class="pad-left"><small>语音</small><b>交互</b></button><button data-control="vision" class="pad-center"><span>◎</span><b>视觉识别</b></button><button data-control="output" class="pad-right"><small>音频</small><b>输出</b></button><button data-control="record" class="pad-bottom"><small>视频</small><b>记录</b></button><button data-control="pair" class="pad-pair">⌁<small>设备配对</small></button></div><div class="control-response"><div class="handle-photo"><img src="assets/buttons-v2.jpg" alt="实际六键按键组件"><span>按键组件实物</span></div><div class="response-status"><span class="dot"></span><b id="control-state">等待按键操作</b></div><p id="control-message" aria-live="polite">按下任一功能键，查看对应的交互反馈。</p><div class="control-state-chips"><span id="vision-state">视觉：待启动</span><span id="output-state">输出：盲杖端</span><span id="record-state">记录：未开启</span></div></div></div><p class="handle-disclaimer">手柄功能演示 · 点击按键查看反馈</p></dialog>
+<dialog id="connection-dialog"><button class="dialog-close" aria-label="关闭模块组合">×</button><p class="eyebrow">MODULAR / 模块组合</p><h2>选择部件，组合适合的随行方式。</h2><div class="connection-choice"><button data-config="integrated" class="active">盲杖一体</button><button data-config="crossbody">腰包分离</button></div><div class="connection-visual"><div><img id="connection-camera" src="assets/camera-v2.jpg" alt="手柄有线摄像头实物"><b id="connection-camera-label">手柄有线摄像头</b></div><i>→</i><div><img id="connection-compute" src="assets/board-v2.jpg" alt="计算配置"><b id="connection-compute-label">杖身计算主机</b></div><i>↔</i><div><img src="assets/buttons-v2.jpg" alt="手柄按键实物"><b id="connection-control-label">杖内有线串口</b></div></div><div class="connection-bottom"><button class="module-access" data-module-image="battery-v2.jpg" data-module-caption="电池组外观示意 · 根据旧照片整理"><img src="assets/battery-v2.jpg" alt="电池组外观示意"><span>电池与电源<br><b>独立供电 · 电量回传</b></span><i>↗</i></button><button class="module-access" data-module-image="imu-v2.jpg" data-module-caption="姿态模块 · 俯仰标定与偏离提醒 · 商家图整理"><img src="assets/imu-v2.jpg" alt="姿态传感器商家图整理"><span>姿态模块<br><b>俯仰标定 · 偏离提醒</b></span><i>↗</i></button><p id="connection-note">按形态选择图像输入、计算主机与手柄交互。</p></div><p class="connection-caption">部件与实物组合 · 按使用场景选择视频输入</p></dialog>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/cane-v2-mesh.js"></script>
+<script src="assets/esp32-c3-supermini.js"></script>
+<script src="app.js?v=3"></script>
+<script src="explore.js?v=3"></script>
+<script src="assets/orange-pi5-model.js"></script>
+<script src="electronics.js"></script>
+<script src="assembly-v2.js"></script>
+<script src="product3d.js?v=3"></script>
+<script src="refine.js?v=3"></script>
+<script src="media-viewer.js"></script>
+<script src="booth.js?v=3"></script>
+<script src="experience.js?v=3"></script>
+<script src="module-atlas.js?v=3"></script>
+<script src="public-mobile.js?v=2"></script>
 </body>
 </html>

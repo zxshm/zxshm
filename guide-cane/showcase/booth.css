@@ -1,5 +1,5 @@
-/* 巡展交互以实际语音、原片章节和印刷海报为入口。 */
-.footer-actions{display:flex;align-items:center;gap:22px}.footer-actions #poster-open{color:#adc7be}.footer-actions .format-label{padding-left:0}
+/* 提示语音与实景视频章节。 */
+.footer-actions{display:flex;align-items:center;gap:22px}.footer-actions .format-label{padding-left:0}
 button.voice-example{width:100%;text-align:left;position:relative;min-height:100px;gap:17px;border-color:#90b5a94d;transition:background .2s,border-color .2s}
 button.voice-example:hover{background:#b6d3c312;border-color:#b9d5c38c;color:inherit}
 .voice-copy{flex:1}.voice-copy b{line-height:1.6;font-size:19px}.voice-action{flex:none;font-size:14px;color:#b9d7cb}
@@ -10,10 +10,6 @@ button.voice-example[aria-pressed=true] .wave i{animation:voicePulse .7s ease-in
 .demo-chapters{gap:8px;align-items:stretch}.demo-chapters button{position:relative;overflow:hidden;white-space:nowrap;border-color:#98b2ac30;min-width:90px;text-align:left;padding:10px 13px}
 .demo-chapters button[data-time] small{font:10px Arial,sans-serif;color:#78928f;margin-right:9px;letter-spacing:.3px}.demo-chapters button[aria-current=true]{background:#9bbeb415;color:#c5dfd4;border-color:#9fc3b665}
 .demo-chapters button[data-time]:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--chapter-progress,0%);background:#a8cbbd;transition:width .2s linear}.demo-chapters #video-fullscreen{margin-left:auto;min-width:0;border:0;background:transparent;text-align:right;padding-right:0}
-#poster-dialog{width:min(1080px,92vw);max-width:92vw;max-height:92vh;padding:26px;background:#15232c;zoom:1}
-.poster-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:center;gap:36px}.poster-layout>img{max-height:calc(88vh - 52px);width:100%;object-fit:contain;filter:drop-shadow(0 12px 24px #0004)}
-.poster-details{padding-right:10px}.poster-details h2{font-size:30px;font-weight:500;margin-top:14px}.poster-details>p:not(.eyebrow){font-size:14px;line-height:1.9;color:#a0b5b8;margin:24px 0}.poster-details a.primary{font-size:14px;text-decoration:none;gap:16px;justify-content:space-between;padding:15px 17px}.poster-details .poster-print-note{font-size:12px!important;color:#839a9e!important}
-@media(max-width:720px){.poster-layout{grid-template-columns:minmax(0,1fr) 190px;gap:18px}.poster-details h2{font-size:24px}.poster-details a.primary{font-size:12px;padding:12px 10px}.poster-details>p:not(.eyebrow){font-size:12px}}
 @media(prefers-reduced-motion:reduce){button.voice-example[aria-pressed=true] .wave i{animation:none}}
 /* 姿态和供电作为独立模块呈现，具体功能在照片旁说明。 */
 .connection-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:18px;padding-top:16px}

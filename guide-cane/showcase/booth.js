@@ -12,17 +12,16 @@
   window.stopSceneAudio=function(){serial++;player.pause();player.currentTime=0;audioState(false);};
   button.addEventListener('click',function(){
     if(button.getAttribute('aria-pressed')==='true'){stopSceneAudio();return;}
-    stopTour();video.pause();var attempt=++serial;
+    video.pause();var attempt=++serial;
     player.src=scenes[sceneId].audio;audioState(true);
-    player.play().catch(function(){if(attempt===serial){audioState(false);announce('语音未能播放，请确认展示包已完整解压。');}});
+    player.play().catch(function(){if(attempt===serial){audioState(false);announce('语音未能播放，请检查网络后重试。');}});
   });
   player.addEventListener('ended',function(){audioState(false);});
-  player.addEventListener('error',function(){if(button.getAttribute('aria-pressed')==='true'){audioState(false);announce('语音素材无法读取，请确认展示包已完整解压。');}});
+  player.addEventListener('error',function(){if(button.getAttribute('aria-pressed')==='true'){audioState(false);announce('语音素材无法读取，请检查网络后重试。');}});
   video.addEventListener('play',stopSceneAudio);
   document.addEventListener('visibilitychange',function(){if(document.hidden)stopSceneAudio();});
-  // 弹窗打开时暂停媒体，避免看图或阅读海报时仍有背景声音。
+  // 弹窗打开时暂停媒体，避免看图时仍有背景声音。
   new MutationObserver(function(changes){if(changes.some(function(change){return change.target.open;})){stopSceneAudio();video.pause();}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
-  document.getElementById('poster-open').addEventListener('click',function(){document.getElementById('poster-dialog').showModal();});
   var chapters=Array.from(document.querySelectorAll('.demo-chapters [data-time]'));
   function updateChapter(){
     chapters.forEach(function(item,index){
