@@ -8,7 +8,7 @@
 
 导盲杖在本地识别障碍物、盲道和行人信号灯，通过语音和振动提示路况。我负责训练目标检测和分割模型，将它们部署到 **RK3588**，并开发了配套的 **Flutter** 应用。
 
-摄像头随脚步摆动，分割结果返回时，镜头往往已经移位。为减少误报，我用双向 LK 光流跟踪地面特征点，将[盲道轮廓对齐到当前画面](https://github.com/zxshm/zxshm/blob/main/guide-cane/technical-overview.md#盲道引导中的跨帧对齐)，再判断行人是否偏离盲道。
+为避免把镜头晃动误判为行人偏离盲道，我用双向 LK 光流跟踪地面特征点，将[盲道轮廓对齐到当前帧](https://github.com/zxshm/zxshm/blob/main/guide-cane/technical-overview.md#盲道引导中的跨帧对齐)。
 
 **[实景演示 · 1:27](https://zxshm.github.io/zxshm/guide-cane/#evidence)**　·　[识别前后对比](https://zxshm.github.io/zxshm/guide-cane/#scenes)　·　[三维拆解](https://zxshm.github.io/zxshm/guide-cane/#assembly)　·　[技术文档](https://github.com/zxshm/zxshm/blob/main/guide-cane/technical-overview.md)　·　[板端实测](https://github.com/zxshm/zxshm/blob/main/guide-cane/technical-overview.md#怎样理解实测帧率)
 
@@ -19,15 +19,15 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://zxshm.github.io/home-health-qa/"><img src="https://raw.githubusercontent.com/zxshm/home-health-qa/main/docs/dialog-cover.webp" alt="知安开发版演示，用虚构档案比较两周血压记录"></a>
+<a href="https://zxshm.github.io/home-health-qa/"><img src="https://raw.githubusercontent.com/zxshm/home-health-qa/main/docs/dialog-cover.webp" alt="知安开发版演示，1 分 29 秒，用虚构档案比较两周血压记录"></a>
 <p><strong><a href="https://github.com/zxshm/home-health-qa">知安 · 健康对话 Agent</a></strong></p>
-<p>知安按约定提醒用户量血压。新开对话后，它能在授权范围内查阅记录，比较两周均值并整理就诊小结。</p>
-<p><a href="https://zxshm.github.io/home-health-qa/">开发版演示 · 1:29</a> · <a href="https://zxshm.github.io/home-health-qa/#trend">跨对话查档</a> · <a href="https://github.com/zxshm/home-health-qa/blob/main/docs/medical-retrieval.md">检索与核验</a></p>
+<p>知安按时提醒用户量血压。新开对话后，它可以查阅已授权的记录，比较两周均值并整理就诊小结。</p>
+<p><a href="https://zxshm.github.io/home-health-qa/">开发版实录</a> · <a href="https://zxshm.github.io/home-health-qa/#trend">跨对话查档</a> · <a href="https://github.com/zxshm/home-health-qa/blob/main/docs/medical-retrieval.md">检索与核验</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/zxshm/question-notes-agent/tree/main/examples/体验课"><img src="https://raw.githubusercontent.com/zxshm/question-notes-agent/main/docs/assets/plan.jpg" alt="数字信号处理体验课，结合三份模拟卷、课堂笔记和个人疑问安排一小时复习"></a>
 <p><strong><a href="https://github.com/zxshm/question-notes-agent">Question Notes · 学习插件</a></strong></p>
-<p>记下听课时的疑问，复习时找回对应的课件页和原题。体验课用三份模拟卷演示怎样安排考前一小时。</p>
+<p>记下听课时的疑问，复习时找回对应的课件页和原题。体验课演示怎样用三份模拟卷安排复习。</p>
 <p><a href="https://github.com/zxshm/question-notes-agent/tree/main/examples/体验课">数字信号处理体验课</a> · <a href="https://github.com/zxshm/question-notes-agent/blob/main/docs/安装指南.md">安装指南</a></p>
 </td>
 </tr>
